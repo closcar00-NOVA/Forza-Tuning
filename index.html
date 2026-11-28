@@ -70,7 +70,7 @@
         <header class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-dark-600 pb-3 gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-2.5 h-2.5 bg-brand-red rounded-full rec-dot shrink-0"></div>
-                <img src="Title Header.png" alt="Live Diagnostics & Tuning Interface" class="h-11 w-auto object-contain">
+                <img src="Title Header.png" alt="Live Diagnostics & Tuning Interface" class="h-10 w-auto object-contain">
             </div>
             
             <div class="flex items-center gap-3 flex-wrap">
@@ -113,7 +113,7 @@
                             <li><strong class="text-brand-gold font-mono uppercase text-[11px]">Blank = Locked:</strong> Leaving any tuning box empty tells the AI that upgrade isn't unlocked yet, so it won't suggest adjusting it.</li>
                             <li><strong class="text-brand-blue font-mono uppercase text-[11px]">One-Click Apply & Auto-Save:</strong> Clicking an <em>Apply</em> button in chat updates the tuning box and automatically saves it to your active vehicle profile.</li>
                             <li><strong class="text-brand-green font-mono uppercase text-[11px]">Comms Memory (CLR):</strong> Pit Wall Comms remembers your last 5 exchanges and resets automatically when you load a new car or hit <em>CLR</em>.</li>
-                            <li><strong class="text-white font-mono uppercase text-[11px]">Collapsible Workspace:</strong> Click <strong>—</strong> on any panel to tuck it away and expand the panels you're actively using.</li>
+                            <li><strong class="text-white font-mono uppercase text-[11px]">Collapsible Workspace:</strong> Click <strong>—</strong> on either panel to tuck it away and expand the panel you're actively using.</li>
                         </ul>
                     </div>
                 </div>
@@ -142,141 +142,63 @@
             </div>
         </header>
 
-        <!-- Dynamic 3-Way Collapsible Flexbox Dashboard -->
+        <!-- Dynamic 2-Way Collapsible Flexbox Dashboard -->
         <main class="flex flex-col lg:flex-row gap-6 items-stretch">
             
-            <!-- Panel 1: Driver Feedback (Default Weight: 5) -->
-            <section id="panel-feedback" class="telemetry-panel rounded-xl w-full lg:flex-[5] min-w-0 flex flex-col h-[860px] overflow-hidden">
+            <!-- Panel 1: Pit Wall Comms (Default Weight: 7 / ~60%) -->
+            <section id="panel-feedback" class="telemetry-panel rounded-xl w-full lg:flex-[7] min-w-0 flex flex-col h-[860px] overflow-hidden">
                 <!-- Collapsed Rail -->
-                <div id="rail-feedback" onclick="togglePanel('feedback')" class="hidden h-full w-full cursor-pointer flex-row lg:flex-col items-center justify-between py-4 px-3 hover:bg-dark-700/40 transition-colors" title="Expand Driver Feedback">
-                    <svg class="w-5 h-5 text-brand-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-                    <span class="lg:vertical-label text-xs font-bold text-white tracking-[0.2em] uppercase whitespace-nowrap">Driver Feedback</span>
+                <div id="rail-feedback" onclick="togglePanel('feedback')" class="hidden h-full w-full cursor-pointer flex-row lg:flex-col items-center justify-between py-4 px-3 hover:bg-dark-700/40 transition-colors" title="Expand Pit Wall Comms">
+                    <div class="w-3 h-3 bg-brand-green rounded-full shrink-0"></div>
+                    <span class="lg:vertical-label text-xs font-bold text-white tracking-[0.2em] uppercase whitespace-nowrap">Pit Wall Comms</span>
                     <span class="text-brand-green font-mono text-sm font-bold">+</span>
                 </div>
 
                 <!-- Expanded Content -->
-                <div id="body-feedback" class="p-5 flex flex-col h-full min-h-0">
-                    <div class="flex items-center justify-between gap-2 mb-4 border-b border-dark-600 pb-2 shrink-0">
+                <div id="body-feedback" class="relative flex flex-col h-full min-h-0">
+                    <div class="bg-dark-700/80 px-5 py-3.5 border-b border-dark-600 flex flex-wrap justify-between items-center gap-3 shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-2.5 h-2.5 bg-brand-green rounded-full shrink-0"></div>
+                            <h2 class="text-lg font-extrabold text-white tracking-widest uppercase font-mono">Pit Wall Comms</h2>
+                        </div>
                         <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-                            <h2 class="text-lg font-bold text-white tracking-wide uppercase">Driver Feedback</h2>
+                            <button onclick="clearChat()" title="Clear chat memory" class="text-[10px] text-gray-400 hover:text-brand-red font-mono uppercase border border-dark-600 hover:border-brand-red rounded px-2 py-1.5 transition-colors">CLR</button>
+                            <select id="chat-mode" class="bg-dark-800 border border-dark-600 text-xs font-bold text-brand-gold font-mono rounded px-2.5 py-1.5 outline-none focus:border-brand-gold uppercase tracking-wider cursor-pointer">
+                                <option value="engineer">Tuning Engineer</option>
+                                <option value="mechanic">Chief Mechanic</option>
+                            </select>
+                            <button onclick="toggleCommsHelp()" title="How Engineer & Mechanic work" class="text-xs text-brand-blue hover:text-black hover:bg-brand-blue font-mono font-bold border border-dark-600 hover:border-brand-blue rounded px-2 py-1 transition-colors">?</button>
+                            <button onclick="togglePanel('feedback')" title="Collapse panel" class="text-gray-400 hover:text-white font-mono text-xs px-2 py-1 rounded border border-dark-600 hover:border-gray-400 transition-colors ml-1">—</button>
                         </div>
-                        <button onclick="togglePanel('feedback')" title="Collapse panel" class="text-gray-400 hover:text-white font-mono text-xs px-2 py-0.5 rounded border border-dark-600 hover:border-gray-400 transition-colors">—</button>
                     </div>
 
-                    <div class="flex flex-col gap-1 shrink-0 mb-4">
-                        <label class="text-xs text-gray-400 font-mono uppercase">Telemetry Notes</label>
-                        <textarea id="driver-input" rows="2" placeholder="Describe the car's behavior..." class="bg-dark-700 border border-dark-600 rounded px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-green min-h-[64px] max-h-[160px] overflow-y-auto resize-none font-mono transition-all" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px';"></textarea>
+                    <!-- Comms Persona Help Popover -->
+                    <div id="comms-help-modal" class="hidden absolute top-16 left-4 right-4 z-30 bg-dark-900 border border-brand-blue rounded-lg p-4 shadow-2xl flex-col gap-2.5">
+                        <div class="flex justify-between items-center border-b border-dark-600 pb-1.5">
+                            <span class="text-xs font-mono font-bold text-brand-blue uppercase tracking-wider">Pit Wall Roles</span>
+                            <button onclick="toggleCommsHelp()" class="text-gray-400 hover:text-white font-mono text-xs px-1">✕</button>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            <strong class="text-brand-gold">Tuning Engineer:</strong> Short, punchy radio calls focused on immediate numerical fixes for handling issues. Best for quick mid-session adjustments.
+                        </p>
+                        <p class="text-sm text-gray-300 leading-relaxed">
+                            <strong class="text-brand-green">Chief Mechanic:</strong> Conversational, bulleted advisor for talking through driving style, overall balance, and upgrade paths—while still giving one-click <em>Apply</em> numbers for unlocked parts.
+                        </p>
+                    </div>
+                    
+                    <div class="chat-messages flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-dark-800/40" id="chat-box">
+                        <div class="chat-msg bot">Engineer: Comms check. Describe how the car feels on track or ask a setup question below.</div>
                     </div>
 
-                    <button onclick="analyzeTelemetry()" id="analyze-btn" class="w-full bg-dark-700 hover:bg-brand-green text-brand-green hover:text-black border border-brand-green font-bold py-2 px-4 rounded transition-colors duration-200 uppercase tracking-widest text-[10px] flex justify-center items-center gap-2 shrink-0 mb-3">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        Analyze Telemetry
-                    </button>
-
-                    <div class="relative flex-1 flex flex-col min-h-0 border border-dark-600 rounded-xl overflow-hidden bg-dark-800/50">
-                        <div class="bg-dark-700 px-3 py-3 border-b border-dark-600 flex justify-between items-center shrink-0">
-                            <span class="text-white font-extrabold font-mono tracking-widest text-sm flex items-center gap-2.5 pl-1"><div class="w-2.5 h-2.5 bg-brand-green rounded-full"></div> PIT WALL COMMS</span>
-                            <div class="flex items-center gap-2">
-                                <button onclick="clearChat()" title="Clear chat memory" class="text-[10px] text-gray-400 hover:text-brand-red font-mono uppercase border border-dark-600 hover:border-brand-red rounded px-2 py-1.5 transition-colors">CLR</button>
-                                <select id="chat-mode" class="bg-dark-800 border border-dark-600 text-xs font-bold text-brand-gold font-mono rounded px-2.5 py-1.5 outline-none focus:border-brand-gold uppercase tracking-wider cursor-pointer">
-                                    <option value="engineer">Tuning Engineer</option>
-                                    <option value="mechanic">Chief Mechanic</option>
-                                </select>
-                                <button onclick="toggleCommsHelp()" title="How Engineer & Mechanic work" class="text-xs text-brand-blue hover:text-black hover:bg-brand-blue font-mono font-bold border border-dark-600 hover:border-brand-blue rounded px-2 py-1 transition-colors">?</button>
-                            </div>
-                        </div>
-
-                        <!-- Comms Persona Help Popover -->
-                        <div id="comms-help-modal" class="hidden absolute top-14 left-2 right-2 z-30 bg-dark-900 border border-brand-blue rounded-lg p-3 shadow-2xl flex-col gap-2">
-                            <div class="flex justify-between items-center border-b border-dark-600 pb-1.5">
-                                <span class="text-[10px] font-mono font-bold text-brand-blue uppercase tracking-wider">Pit Wall Roles</span>
-                                <button onclick="toggleCommsHelp()" class="text-gray-400 hover:text-white font-mono text-[10px] px-1">✕</button>
-                            </div>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                <strong class="text-brand-gold">Tuning Engineer:</strong> Short, punchy radio calls focused on immediate numerical fixes for handling issues. Best for quick mid-session adjustments.
-                            </p>
-                            <p class="text-xs text-gray-300 leading-relaxed">
-                                <strong class="text-brand-green">Chief Mechanic:</strong> Conversational, bulleted advisor for talking through driving style, overall balance, and upgrade paths—while still giving one-click <em>Apply</em> numbers for unlocked parts.
-                            </p>
-                        </div>
-                        
-                        <div class="chat-messages flex-1 overflow-y-auto p-3 flex flex-col gap-2" id="chat-box">
-                            <div class="chat-msg bot">Engineer: Comms check. Select 'ASK' next to a diagnostic fix, or type a question below.</div>
-                        </div>
-
-                        <div class="p-3 border-t border-dark-600 bg-dark-800 flex items-end gap-2.5 shrink-0">
-                            <textarea id="chat-input" rows="3" placeholder="Ask engineer or mechanic..." class="flex-grow bg-dark-700 border border-dark-600 rounded px-3 py-2.5 text-[15px] leading-relaxed text-white focus:outline-none focus:border-brand-green font-mono resize-none min-h-[84px] max-h-[220px] overflow-y-auto transition-all" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px';" onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendChatMessage(); }"></textarea>
-                            <button onclick="sendChatMessage()" class="bg-brand-green text-black px-4 py-2.5 rounded font-bold hover:opacity-80 min-h-[46px] text-sm tracking-wider shrink-0 self-end">SEND</button>
-                        </div>
+                    <div class="p-4 border-t border-dark-600 bg-dark-800 flex items-end gap-3 shrink-0 rounded-b-xl">
+                        <textarea id="chat-input" rows="3" placeholder="Describe handling issues or ask your engineer / mechanic..." class="flex-grow bg-dark-700 border border-dark-600 rounded px-3.5 py-2.5 text-[15px] leading-relaxed text-white focus:outline-none focus:border-brand-green font-mono resize-none min-h-[88px] max-h-[240px] overflow-y-auto transition-all" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px';" onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendChatMessage(); }"></textarea>
+                        <button onclick="sendChatMessage()" class="bg-brand-green text-black px-5 py-2.5 rounded font-bold hover:opacity-80 min-h-[48px] text-sm tracking-wider shrink-0 self-end">SEND</button>
                     </div>
                 </div>
             </section>
 
-            <!-- Panel 2: AI Diagnostics (Default Weight: 3) -->
-            <section id="panel-diagnostics" class="telemetry-panel rounded-xl w-full lg:flex-[3] min-w-0 flex flex-col h-[860px] overflow-hidden">
-                <!-- Collapsed Rail -->
-                <div id="rail-diagnostics" onclick="togglePanel('diagnostics')" class="hidden h-full w-full cursor-pointer flex-row lg:flex-col items-center justify-between py-4 px-3 hover:bg-dark-700/40 transition-colors" title="Expand AI Diagnostics">
-                    <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                    <span class="lg:vertical-label text-xs font-bold text-white tracking-[0.2em] uppercase whitespace-nowrap">AI Diagnostics</span>
-                    <span class="text-brand-green font-mono text-sm font-bold">+</span>
-                </div>
-
-                <!-- Expanded Content -->
-                <div id="body-diagnostics" class="p-5 flex flex-col h-full min-h-0">
-                    <div class="flex items-center justify-between gap-2 mb-4 border-b border-dark-600 pb-2 shrink-0">
-                        <div class="flex items-center gap-2">
-                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                            <h2 class="text-lg font-bold text-white tracking-wide uppercase">AI Diagnostics</h2>
-                        </div>
-                        <button onclick="togglePanel('diagnostics')" title="Collapse panel" class="text-gray-400 hover:text-white font-mono text-xs px-2 py-0.5 rounded border border-dark-600 hover:border-gray-400 transition-colors">—</button>
-                    </div>
-
-                    <div class="flex-1 flex flex-col min-h-0 overflow-y-auto mb-4 pr-2">
-                        <div id="diag-empty" class="h-full flex flex-col items-center justify-center text-gray-500 font-mono text-sm opacity-50 text-center p-4">
-                            <svg class="w-12 h-12 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                            WAITING FOR TELEMETRY INPUT
-                        </div>
-
-                        <div id="diag-loading" class="hidden h-full flex flex-col items-center justify-center text-brand-green font-mono text-sm">
-                            <div class="w-8 h-8 border-2 border-brand-green border-t-transparent rounded-full animate-spin mb-4"></div>
-                            PROCESSING PHYSICS DATA...
-                        </div>
-
-                        <div id="diag-error" class="hidden h-full flex-col items-center justify-center text-brand-red font-mono text-sm text-center p-4">
-                            <span id="error-msg">Error</span>
-                        </div>
-
-                        <div id="diag-results" class="hidden flex-col gap-4 h-full">
-                            <div class="flex flex-col gap-2 font-mono text-xs shrink-0">
-                                <div class="bg-dark-600 border-l-2 border-brand-red px-3 py-1 text-white w-full" id="res-phase">PHASE: --</div>
-                                <div class="bg-dark-600 border-l-2 border-brand-gold px-3 py-1 text-white w-full" id="res-symptom">SYMPTOM: --</div>
-                            </div>
-                            
-                            <div class="flex flex-col gap-4 shrink-0">
-                                <div class="bg-dark-800 border border-dark-600 rounded p-4">
-                                    <h3 class="text-[11px] text-brand-gold font-bold mb-3 uppercase tracking-wider border-b border-dark-600 pb-1">Primary Fix</h3>
-                                    <ul class="font-mono flex flex-col gap-2" id="res-primary"></ul>
-                                </div>
-                                <div class="bg-dark-800 border border-dark-600 rounded p-4">
-                                    <h3 class="text-[11px] text-brand-gold font-bold mb-3 uppercase tracking-wider border-b border-dark-600 pb-1">Secondary Options</h3>
-                                    <ul class="font-mono flex flex-col gap-2" id="res-secondary"></ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="eng-notes-box" class="hidden border-t border-dark-600 pt-4 shrink-0">
-                        <div class="bg-dark-700/50 p-4 rounded border-l-4 border-brand-blue text-sm text-gray-300 italic">
-                            <strong class="text-white block not-italic mb-1 text-[11px] font-mono tracking-wider uppercase">Engineer Notes:</strong>
-                            <span id="res-notes">--</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Panel 3: Vehicle Repository (Default Weight: 4) -->
-            <section id="panel-repository" class="telemetry-panel rounded-xl w-full lg:flex-[4] min-w-0 flex flex-col h-[860px] overflow-hidden">
+            <!-- Panel 2: Vehicle Repository (Default Weight: 5 / ~40%) -->
+            <section id="panel-repository" class="telemetry-panel rounded-xl w-full lg:flex-[5] min-w-0 flex flex-col h-[860px] overflow-hidden">
                 <!-- Collapsed Rail -->
                 <div id="rail-repository" onclick="togglePanel('repository')" class="hidden h-full w-full cursor-pointer flex-row lg:flex-col items-center justify-between py-4 px-3 hover:bg-dark-700/40 transition-colors" title="Expand Vehicle Repository">
                     <svg class="w-5 h-5 text-brand-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
@@ -468,9 +390,8 @@
         let repoToastTimer = null;
 
         const panelStates = {
-            feedback: { open: true, flexClass: 'lg:flex-[5]' },
-            diagnostics: { open: true, flexClass: 'lg:flex-[3]' },
-            repository: { open: true, flexClass: 'lg:flex-[4]' }
+            feedback: { open: true, flexClass: 'lg:flex-[7]' },
+            repository: { open: true, flexClass: 'lg:flex-[5]' }
         };
         
         window.addEventListener('DOMContentLoaded', () => {
@@ -641,7 +562,6 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
                 return;
             }
 
-            // Sort by most recently added or updated
             const sortedGarage = [...garage].sort((a, b) => (b.updatedAt || b.id || 0) - (a.updatedAt || a.id || 0));
 
             sortedGarage.forEach(car => {
@@ -874,200 +794,6 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
             return null; 
         }
 
-        async function analyzeTelemetry() {
-            const apiKey = apiKeyInput.value.trim();
-            const input = document.getElementById('driver-input').value.trim();
-            
-            const makeModel = document.getElementById('set-make').value.trim() || 'Unknown Vehicle';
-            const hp = document.getElementById('set-hp').value.trim() || 'Unknown';
-            const weight = document.getElementById('set-weight').value.trim() || 'Unknown';
-            const bias = document.getElementById('set-bias').value.trim() || '50';
-            const drivetrain = document.getElementById('set-drive').value;
-            const enginePos = document.getElementById('set-eng').value;
-            
-            const btn = document.getElementById('analyze-btn');
-            
-            if (!apiKey) { alert('Please enter your Gemini API Key in the top right.'); return; }
-            if (!input) { alert('Please describe the car behavior first.'); return; }
-
-            document.getElementById('diag-empty').classList.add('hidden');
-            document.getElementById('diag-results').classList.add('hidden');
-            document.getElementById('diag-error').classList.add('hidden');
-            document.getElementById('eng-notes-box').classList.add('hidden');
-            document.getElementById('diag-loading').classList.remove('hidden');
-            document.getElementById('diag-loading').classList.add('flex');
-            btn.classList.add('opacity-50', 'cursor-not-allowed');
-
-            const liveSetup = getLiveSetupInfo();
-            const fullContext = `Vehicle Profile: ${makeModel}, ${hp} HP, ${weight} lbs (${bias}% Front Weight Distribution), Engine: ${enginePos}, Drivetrain: ${drivetrain}.\n\n${liveSetup}\n\nDriver Complaint: ${input}`;
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${apiKey}`;
-            
-            const systemPrompt = `You are an expert Forza Motorsport Race Engineer. Translate the driver's complaint into tuning adjustments based on the rule: the end of the car tuned stiffer loses grip first. If the driver does not specify a corner phase, default to "Mid-Corner".
-            
-CRITICAL RULE: Review the 'Available Tuning Options' in the user prompt. If a component's value is 'LOCKED', the driver has not unlocked that upgrade yet. You MUST ONLY suggest adjustments for components that are NOT locked. Do not suggest adjusting locked components under any circumstances.
-
-Respond ONLY with a valid JSON object matching this schema exactly without any markdown formatting:
-{
-  "diagnostics": {
-    "identified_phase": "Entry | Mid-Corner | Exit",
-    "identified_symptom": "Understeer | Oversteer"
-  },
-  "adjustments": {
-    "primary": [{"component": "string", "action": "Increase | Decrease | Soften | Stiffen"}],
-    "secondary": [{"component": "string", "action": "Increase | Decrease | Soften | Stiffen"}]
-  },
-  "engineer_notes": "One-sentence explanation of why this fixes the issue."
-}`;
-
-            try {
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        systemInstruction: { parts: [{ text: systemPrompt }] },
-                        contents: [{ role: "user", parts: [{ text: fullContext }] }],
-                        generationConfig: { responseMimeType: "application/json" }
-                    })
-                });
-
-                if (!response.ok) throw new Error(`API Error: ${response.status}`);
-                const data = await response.json();
-                
-                let rawText = data.candidates[0].content.parts[0].text.trim();
-                
-                const jsonMatch = rawText.match(/```json\s*([\s\S]*?)\s*```/i);
-                if (jsonMatch) {
-                    rawText = jsonMatch[1].trim();
-                } else {
-                    rawText = rawText.replace(/^```json\s*/i, '').replace(/\s*```$/i, '').trim();
-                    const startIdx = rawText.indexOf('{');
-                    const endIdx = rawText.lastIndexOf('}');
-                    if (startIdx !== -1 && endIdx !== -1) {
-                        rawText = rawText.substring(startIdx, endIdx + 1);
-                    }
-                }
-                
-                const parsedData = JSON.parse(rawText);
-
-                document.getElementById('res-phase').innerText = `PHASE: ${parsedData.diagnostics?.identified_phase || '--'}`;
-                document.getElementById('res-symptom').innerText = `SYMPTOM: ${parsedData.diagnostics?.identified_symptom || '--'}`;
-                document.getElementById('res-notes').innerText = parsedData.engineer_notes || 'No notes provided.';
-
-                const createListItem = (item) => {
-                    let comp = item.component || 'Unknown Part';
-                    let act = item.action || '';
-                    let color = (act.toLowerCase().includes('soften') || act.toLowerCase().includes('decrease')) ? 'text-brand-green' : 'text-brand-red';
-                    let inputId = mapComponentToId(comp) || '';
-                    let askBtn = inputId ? `<button onclick="askEngineerForSpecifics('${comp}', '${act}', '${inputId}')" class="text-brand-blue hover:text-black bg-dark-800 hover:bg-brand-blue border border-dark-600 hover:border-brand-blue rounded px-3 py-1 text-[10px] font-mono tracking-widest transition-colors uppercase">Ask</button>` : '';
-                    
-                    return `<li class="flex flex-col gap-2 border-b border-dark-600/50 pb-3 pt-2 last:border-0 last:pb-0">
-                                <span class="font-montserrat font-bold text-sm text-white tracking-wide">${comp}</span>
-                                <div class="flex justify-between items-center w-full">
-                                    <span class="${color} font-bold bg-dark-900 px-3 py-1 rounded text-[11px] border border-dark-600 tracking-widest">${act.toUpperCase()}</span>
-                                    ${askBtn}
-                                </div>
-                            </li>`;
-                };
-
-                document.getElementById('res-primary').innerHTML = (parsedData.adjustments?.primary || []).map(createListItem).join('') || '<li>None</li>';
-                document.getElementById('res-secondary').innerHTML = (parsedData.adjustments?.secondary || []).map(createListItem).join('') || '<li>None</li>';
-
-                document.getElementById('diag-loading').classList.add('hidden');
-                document.getElementById('diag-loading').classList.remove('flex');
-                document.getElementById('diag-results').classList.remove('hidden');
-                document.getElementById('diag-results').classList.add('flex');
-                document.getElementById('eng-notes-box').classList.remove('hidden');
-                document.getElementById('eng-notes-box').classList.add('block');
-
-            } catch (error) {
-                console.error(error);
-                document.getElementById('diag-loading').classList.add('hidden');
-                document.getElementById('diag-loading').classList.remove('flex');
-                document.getElementById('diag-error').classList.remove('hidden');
-                document.getElementById('diag-error').classList.add('flex');
-                
-                let shortError = error.message;
-                if (shortError.includes('Unexpected token') || shortError.includes('JSON')) {
-                    shortError = "AI returned conversational text instead of raw code.";
-                }
-                document.getElementById('error-msg').innerText = `Diagnostic Failure: ${shortError}`;
-            } finally {
-                btn.classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-        }
-
-        async function askEngineerForSpecifics(component, action, inputId) {
-            if (isCommsActive) {
-                alert("Engineer is currently processing a request. Please wait.");
-                return;
-            }
-
-            const apiKey = apiKeyInput.value.trim();
-            if (!apiKey) { alert('API Key required for comms.'); return; }
-            
-            isCommsActive = true;
-            const chatBox = document.getElementById('chat-box');
-            const userQuestion = `What exact number should I set the ${component} to?`;
-            chatBox.insertAdjacentHTML('beforeend', `<div class="chat-msg user">${userQuestion}</div>`);
-            chatBox.scrollTop = chatBox.scrollHeight;
-            
-            const typingId = 'typing-' + Date.now();
-            chatBox.insertAdjacentHTML('beforeend', `<div id="${typingId}" class="chat-msg bot opacity-50">Engineer is calculating...</div>`);
-            chatBox.scrollTop = chatBox.scrollHeight;
-            
-            const currentVal = document.getElementById(inputId) ? document.getElementById(inputId).value : 'Unknown';
-            const liveSetup = getLiveSetupInfo();
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${apiKey}`;
-            
-            const prompt = `You are a Forza race engineer. The driver needs to ${action} the ${component} to fix their handling issue. The current value for ${component} is ${currentVal}. 
-            Based on the vehicle setup: \n${liveSetup}\n
-            Recommend an exact new numerical value. 
-            Keep your radio response to 1 brief sentence. DO NOT include units like 'psi' or 'lbs' in the final number, just the raw digits.
-            AT THE VERY END of your response, you MUST append this exact format: |||NEW_VALUE||| (replace NEW_VALUE with just the number).`;
-            
-            try {
-                const response = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        systemInstruction: { parts: [{ text: "You are a Forza race engineer." }] },
-                        contents: [{ role: "user", parts: [{ text: prompt }] }]
-                    })
-                });
-
-                document.getElementById(typingId).remove();
-                const data = await response.json();
-                
-                if (data.error) throw new Error(data.error.message);
-                
-                const rawReply = data.candidates[0].content.parts[0].text;
-                
-                const parts = rawReply.split('|||');
-                const radioText = parts[0].trim();
-                const newValue = parts.length > 1 ? parts[1].trim() : null;
-                
-                chatHistory.push({ role: "user", parts: [{ text: userQuestion }] });
-                chatHistory.push({ role: "model", parts: [{ text: radioText }] });
-                if (chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
-
-                let msgHtml = `<div class="chat-msg bot flex flex-col gap-2"><span>Engineer: ${radioText}</span>`;
-                if (newValue && inputId) {
-                    const safeVal = newValue.replace(/'/g, "\\'");
-                    msgHtml += `<button onclick="applyTuningValue('${inputId}', '${safeVal}', this)" class="bg-brand-blue text-black font-bold font-mono text-[10px] py-1.5 px-3 rounded uppercase tracking-widest hover:bg-white transition-colors w-fit border border-black shadow-lg">Apply ${newValue}</button>`;
-                }
-                msgHtml += `</div>`;
-                
-                chatBox.insertAdjacentHTML('beforeend', msgHtml);
-                chatBox.scrollTop = chatBox.scrollHeight;
-            } catch (err) {
-                if (document.getElementById(typingId)) document.getElementById(typingId).remove();
-                chatBox.insertAdjacentHTML('beforeend', `<div class="chat-msg bot text-brand-red">Comms link failed.</div>`);
-                chatBox.scrollTop = chatBox.scrollHeight;
-            } finally {
-                isCommsActive = false;
-            }
-        }
-
         async function sendChatMessage() {
             if (isCommsActive) {
                 alert("Engineer is currently processing a request. Please wait.");
@@ -1085,7 +811,6 @@ Respond ONLY with a valid JSON object matching this schema exactly without any m
             const bias = document.getElementById('set-bias').value.trim() || '50';
             const drivetrain = document.getElementById('set-drive').value;
             const enginePos = document.getElementById('set-eng').value;
-            const driverInput = document.getElementById('driver-input').value.trim();
 
             if (!text) return;
             if (!apiKey) { alert('API Key required for comms.'); return; }
@@ -1109,9 +834,9 @@ Respond ONLY with a valid JSON object matching this schema exactly without any m
             let chatPrompt = "";
             
             if (chatMode === "engineer") {
-                chatPrompt = `You are a Forza race engineer communicating via radio. Keep responses to 1-2 brief sentences. Be direct and use racing terminology. You are tuning a ${hp}HP ${makeModel}, ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\n${liveSetup}\n\nCRITICAL RULE: Review the 'Available Tuning Options' provided. If a component is listed as 'LOCKED', do not suggest adjusting it. Only suggest changes to unlocked components.\n\nThe driver previously noted: "${driverInput}".\n\nNEW RULE: If you suggest adjusting a tuning setting to a specific numerical value, you MUST append a hidden data string to the very end of your response formatted exactly like this: |||ComponentName|ExactNumber|||. For example: |||Brake Pressure|85||| or |||Brake Bias|48|||. If suggesting multiple changes, append multiple strings. Do not use ranges in the data string, pick one specific optimal number with raw digits only (no % or psi).`;
+                chatPrompt = `You are a Forza race engineer communicating via radio. Keep responses to 1-2 brief sentences. Be direct and use racing terminology. You are tuning a ${hp}HP ${makeModel}, ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\n${liveSetup}\n\nCRITICAL RULE: Review the 'Available Tuning Options' provided. If a component is listed as 'LOCKED', do not suggest adjusting it. Only suggest changes to unlocked components.\n\nNEW RULE: If you suggest adjusting a tuning setting to a specific numerical value, you MUST append a hidden data string to the very end of your response formatted exactly like this: |||ComponentName|ExactNumber|||. For example: |||Brake Pressure|85||| or |||Brake Bias|48|||. If suggesting multiple changes, append multiple strings. Do not use ranges in the data string, pick one specific optimal number with raw digits only (no % or psi).`;
             } else {
-                chatPrompt = `You are a Forza Chief Mechanic having a natural back-and-forth conversation with the driver. You are working on a ${hp}HP ${makeModel}, weighing ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\nCurrent setup (LOCKED means not upgraded/adjustable): \n${liveSetup}\n\nDriver's current telemetry note: "${driverInput}". \n\nSTYLE, MEMORY & APPLY RULES:
+                chatPrompt = `You are a Forza Chief Mechanic having a natural back-and-forth conversation with the driver. You are working on a ${hp}HP ${makeModel}, weighing ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\nCurrent setup (LOCKED means not upgraded/adjustable): \n${liveSetup}\n\nSTYLE, MEMORY & APPLY RULES:
 1. Answer the driver's specific question directly in a relaxed, conversational tone (1-2 sentences).
 2. Follow with 2-3 short, scannable bullet points (using "-") highlighting key things to consider. Avoid dense walls of text.
 3. NEVER repeat advice or upgrades you already suggested earlier in the conversation.
