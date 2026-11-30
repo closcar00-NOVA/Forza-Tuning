@@ -225,7 +225,23 @@
                 <div id="body-repository" class="flex flex-col h-full min-h-0 relative">
                     <div class="bg-dark-700/80 px-5 py-3 border-b border-dark-600 flex justify-between items-center shrink-0 min-h-[58px]">
                         <h2 class="text-base md:text-lg font-extrabold text-brand-gold tracking-widest uppercase font-mono">Vehicle Repository</h2>
-                        <button onclick="togglePanel('repository')" title="Collapse panel" class="text-gray-400 hover:text-white font-mono text-xs px-2 py-1 rounded border border-dark-600 hover:border-gray-400 transition-colors">—</button>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="toggleRepoHelp()" title="Setup & Tuning Tips" class="text-xs text-brand-blue hover:text-black hover:bg-brand-blue font-mono font-bold border border-dark-600 hover:border-brand-blue rounded px-2 py-1 transition-colors">?</button>
+                            <button onclick="togglePanel('repository')" title="Collapse panel" class="text-gray-400 hover:text-white font-mono text-xs px-2 py-1 rounded border border-dark-600 hover:border-gray-400 transition-colors ml-0.5">—</button>
+                        </div>
+                    </div>
+
+                    <!-- Repository Setup & Tuning Tips Popover -->
+                    <div id="repo-help-modal" class="hidden absolute top-16 left-4 right-4 z-30 bg-dark-900 border border-brand-blue rounded-lg p-4 shadow-2xl flex-col gap-2.5">
+                        <div class="flex justify-between items-center border-b border-dark-600 pb-1.5">
+                            <span class="text-xs font-mono font-bold text-brand-blue uppercase tracking-wider">Setup &amp; Tuning Tips</span>
+                            <button onclick="toggleRepoHelp()" class="text-gray-400 hover:text-white font-mono text-xs px-1">✕</button>
+                        </div>
+                        <ul class="flex flex-col gap-2.5 text-xs text-gray-300 font-sans leading-relaxed">
+                            <li><strong class="text-brand-gold font-mono uppercase text-[11px]">Steering by Drivetrain (Gamepad):</strong> Run <strong class="text-white">Normal</strong> on RWD and FWD to avoid snap-oversteer and front-tire scrub; <strong class="text-white">AWD</strong> is the most forgiving if you want <strong class="text-white">Simulation</strong> steering's sharper turn-in.</li>
+                            <li><strong class="text-brand-green font-mono uppercase text-[11px]">Starter Upgrade Priority:</strong> Spend early points on <strong class="text-white">Anti-Roll Bars, Race Differential, and Tire Width/Compound</strong> before bolt-on power like Air Filters or Exhausts.</li>
+                            <li><strong class="text-brand-blue font-mono uppercase text-[11px]">Quick Stat Tip:</strong> Enter just the front number from Forza's <em>Distribution</em> card (e.g., <code class="text-brand-gold font-mono">52</code> for <code class="text-white font-mono">52F/48R</code>) and leave un-upgraded tuning boxes blank.</li>
+                        </ul>
                     </div>
                     
                     <div class="p-4 overflow-y-auto flex-grow flex flex-col gap-3">
@@ -550,6 +566,18 @@
 
         function toggleCommsHelp() {
             const modal = document.getElementById('comms-help-modal');
+            if (!modal) return;
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function toggleRepoHelp() {
+            const modal = document.getElementById('repo-help-modal');
             if (!modal) return;
             if (modal.classList.contains('hidden')) {
                 modal.classList.remove('hidden');
