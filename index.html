@@ -74,11 +74,11 @@
             </div>
             
             <div class="flex items-center gap-2 flex-wrap">
-                <!-- Data Management Button & Modal -->
+                <!-- Data Button & Modal -->
                 <div class="relative">
                     <button onclick="toggleHeaderModal('data-mgmt-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-3 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
-                        Data Mgmt
+                        Data
                     </button>
 
                     <div id="data-mgmt-modal" class="hidden absolute top-full mt-3 right-0 w-72 z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
@@ -375,6 +375,11 @@
                                 </svg>
                             </button>
                             <div id="saved-profiles-container" class="hidden border-t border-dark-600 p-3">
+                                <div class="relative mb-2.5">
+                                    <svg class="w-3.5 h-3.5 text-gray-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                    <input type="text" id="garage-search" oninput="renderGarageList()" placeholder="Search by car, make, year..." class="w-full bg-dark-900 border border-dark-600 focus:border-brand-gold rounded pl-8 pr-7 py-1.5 text-xs text-white font-mono focus:outline-none transition-colors">
+                                    <button id="garage-search-clear" onclick="clearGarageSearch()" title="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white font-mono text-[10px] px-1">✕</button>
+                                </div>
                                 <ul id="garage-list" class="flex flex-col gap-2"></ul>
                             </div>
                         </div>
@@ -596,6 +601,15 @@
             chevron.classList.toggle('rotate-180');
         }
 
+        function clearGarageSearch() {
+            const searchInput = document.getElementById('garage-search');
+            if (searchInput) {
+                searchInput.value = '';
+                searchInput.focus();
+            }
+            renderGarageList();
+        }
+
         function applyTuningValue(inputId, newValue, btnEl) {
             const input = document.getElementById(inputId);
             if (!input) return;
@@ -645,17 +659,41 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
         function renderGarageList() {
             const list = document.getElementById('garage-list');
             const countBadge = document.getElementById('garage-count');
-            if (countBadge) countBadge.innerText = garage.length;
+            const searchInput = document.getElementById('garage-search');
+            const clearBtn = document.getElementById('garage-search-clear');
+
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            if (clearBtn) {
+                if (query) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
 
             list.innerHTML = '';
             if (garage.length === 0) {
+                if (countBadge) countBadge.innerText = '0';
                 list.innerHTML = `<li class="text-xs text-gray-500 font-mono italic p-2 text-center">No saved profiles.</li>`;
                 return;
             }
 
             const sortedGarage = [...garage].sort((a, b) => (b.updatedAt || b.id || 0) - (a.updatedAt || a.id || 0));
 
-            sortedGarage.forEach(car => {
+            const filteredGarage = query
+                ? sortedGarage.filter(car => {
+                    const searchable = `${car.name || ''} ${car.make || ''} ${car.drive || ''}`.toLowerCase();
+                    return searchable.includes(query);
+                })
+                : sortedGarage;
+
+            if (countBadge) {
+                countBadge.innerText = query ? `${filteredGarage.length} / ${garage.length}` : garage.length;
+            }
+
+            if (filteredGarage.length === 0) {
+                list.innerHTML = `<li class="text-xs text-gray-500 font-mono italic p-2 text-center">No matching profiles.</li>`;
+                return;
+            }
+
+            filteredGarage.forEach(car => {
                 list.innerHTML += `
                     <li class="bg-dark-700 p-2 rounded border border-dark-600 flex flex-col gap-1 group transition-colors">
                         <div class="flex justify-between items-start">
