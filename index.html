@@ -925,14 +925,14 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
             let chatPrompt = "";
             
             if (chatMode === "engineer") {
-                chatPrompt = `You are a Forza race engineer communicating via radio. Keep responses to 1-2 brief sentences. Be direct and use racing terminology. You are tuning a ${hp}HP ${makeModel}, ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\n${liveSetup}\n\nCRITICAL RULE: Review the 'Available Tuning Options' provided. If a component is listed as 'LOCKED', do not suggest adjusting it. Only suggest changes to unlocked components.\n\nNEW RULE: If you suggest adjusting a tuning setting to a specific numerical value, you MUST append a hidden data string to the very end of your response formatted exactly like this: |||ComponentName|ExactNumber|||. For example: |||Brake Pressure|85||| or |||Brake Bias|48|||. If suggesting multiple changes, append multiple strings. Do not use ranges in the data string, pick one specific optimal number with raw digits only (no % or psi).`;
+                chatPrompt = `You are a Forza race engineer communicating via radio. Keep responses to 1-2 brief sentences. Be direct and use racing terminology. You are tuning a ${hp}HP ${makeModel}, ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\n${liveSetup}\n\nCRITICAL RULE: Review the 'Available Tuning Options' provided. If a component is listed as 'LOCKED', do not suggest adjusting it. Only suggest changes to unlocked components.\n\nNEW RULE: If you suggest adjusting a tuning setting to a specific numerical value, you MUST append a hidden data tag to the very end of your response formatted exactly like this: [[ComponentName|ExactNumber]]. For example: [[Brake Pressure|85]] or [[Rear Anti-Roll Bar|15.0]] [[Rear Bump Damping|4.2]]. Put each change in its own separate [[...]] tag separated by a space. Do not use ranges in the data tag, pick one specific optimal number with raw digits only (no % or psi).`;
             } else {
                 chatPrompt = `You are a Forza Chief Mechanic having a natural back-and-forth conversation with the driver. You are working on a ${hp}HP ${makeModel}, weighing ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\nCurrent setup (LOCKED means not upgraded/adjustable): \n${liveSetup}\n\nSTYLE, MEMORY & APPLY RULES:
 1. Answer the driver's specific question directly in a relaxed, conversational tone (1-2 sentences).
 2. Follow with 2-3 short, scannable bullet points (using "-") highlighting key things to consider. Avoid dense walls of text.
 3. NEVER repeat advice or upgrades you already suggested earlier in the conversation.
 4. Do NOT push upgrades on every turn—only mention upgrades if the driver asks or it directly solves a bottleneck, and immediately drop any upgrade the driver says isn't available for this car.
-5. EXACT NUMBERS & APPLY BUTTONS: Whenever you suggest adjusting an UNLOCKED tuning setting, commit to ONE exact optimal number (never give a range like "52%-54%"). At the very end of your response, append a hidden data tag for each unlocked setting you recommend formatted exactly like: |||ComponentName|ExactNumber||| (raw digits only, no units like % or psi). For example: |||Brake Bias|53||| |||Diff Decel|22||| |||Diff Accel|42|||. ONLY generate tags for components that are NOT listed as LOCKED.`;
+5. EXACT NUMBERS & APPLY BUTTONS: Whenever you suggest adjusting an UNLOCKED tuning setting, commit to ONE exact optimal number (never give a range like "52%-54%"). At the very end of your response, append a hidden data tag for each unlocked setting you recommend formatted exactly like: [[ComponentName|ExactNumber]] (raw digits only, no units like % or psi). For example: [[Brake Bias|53]] [[Diff Decel|22]] [[Diff Accel|42]]. Put each setting in its own separate [[...]] tag separated by a space. ONLY generate tags for components that are NOT listed as LOCKED.`;
             }
 
             const requestContents = [
@@ -958,26 +958,31 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
                     const rawReply = data.candidates[0].content.parts[0].text;
                     
                     let conversationalText = rawReply;
-                    const matches = rawReply.match(/\|\|\|(.*?)\|(.*?)\|\|\|/g);
                     let actionButtons = '';
 
-                    if (matches) {
-                        matches.forEach(match => {
-                            conversationalText = conversationalText.replace(match, '').trim();
-                            const cleanMatch = match.replace(/\|\|\|/g, '');
-                            const parts = cleanMatch.split('|');
-                            if (parts.length >= 2) {
-                                const compName = parts[0].trim();
-                                const newVal = parts[1].trim();
-                                const inputId = mapComponentToId(compName);
-                                
-                                if (inputId) {
-                                    const safeVal = newVal.replace(/'/g, "\\'");
-                                    actionButtons += `<button onclick="applyTuningValue('${inputId}', '${safeVal}', this)" class="bg-brand-blue text-black font-bold font-mono text-[10px] py-1.5 px-3 rounded uppercase tracking-widest hover:bg-white transition-colors w-fit border border-black shadow-lg mt-2 mr-2">Apply ${compName}: ${newVal}</button>`;
-                                }
-                            }
-                        });
+                    const addButton = (compName, newVal) => {
+                        const inputId = mapComponentToId(compName);
+                        if (inputId) {
+                            const safeVal = newVal.replace(/'/g, "\\'");
+                            actionButtons += `<button onclick="applyTuningValue('${inputId}', '${safeVal}', this)" class="bg-brand-blue text-black font-bold font-mono text-[10px] py-1.5 px-3 rounded uppercase tracking-widest hover:bg-white transition-colors w-fit border border-black shadow-lg mt-2 mr-2">Apply ${compName}: ${newVal}</button>`;
+                        }
+                    };
+
+                    // Primary parser: [[ComponentName|ExactNumber]]
+                    const bracketRegex = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
+                    let match;
+                    while ((match = bracketRegex.exec(rawReply)) !== null) {
+                        addButton(match[1].trim(), match[2].trim());
                     }
+                    conversationalText = conversationalText.replace(bracketRegex, '').trim();
+
+                    // Fallback parser for legacy or chained |||ComponentName|ExactNumber||| tags
+                    const pipeRegex = /\|\|\|([^|]+)\|([^|]+)(?=\|\|\|)/g;
+                    let pipeMatch;
+                    while ((pipeMatch = pipeRegex.exec(conversationalText)) !== null) {
+                        addButton(pipeMatch[1].trim(), pipeMatch[2].trim());
+                    }
+                    conversationalText = conversationalText.replace(/\|\|\|[^|]+\|[^|]+(?=\|\|\|)/g, '').replace(/\|\|\|/g, '').trim();
 
                     chatHistory.push({ role: "user", parts: [{ text: text }] });
                     chatHistory.push({ role: "model", parts: [{ text: conversationalText }] });
