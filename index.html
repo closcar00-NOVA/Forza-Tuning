@@ -73,11 +73,11 @@
                 <img src="Title Header.png" alt="Live Diagnostics & Tuning Interface" class="h-10 w-auto object-contain">
             </div>
             
-            <div class="flex items-center gap-3 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
                 <!-- Data Management Button & Modal -->
                 <div class="relative">
-                    <button onclick="toggleHeaderModal('data-mgmt-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-4 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                    <button onclick="toggleHeaderModal('data-mgmt-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-3 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
                         Data Mgmt
                     </button>
 
@@ -97,11 +97,11 @@
                     </div>
                 </div>
 
-                <!-- App Guide Button & Modal -->
+                <!-- Guide Button & Modal -->
                 <div class="relative">
-                    <button onclick="toggleHeaderModal('app-guide-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-4 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                        App Guide
+                    <button onclick="toggleHeaderModal('app-guide-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-3 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        Guide
                     </button>
 
                     <div id="app-guide-modal" class="hidden absolute top-full mt-3 right-0 w-80 md:w-96 z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
@@ -118,11 +118,28 @@
                     </div>
                 </div>
 
-                <!-- Turning Help Button & Modal -->
+                <!-- Tracks Button & Modal -->
                 <div class="relative">
-                    <button onclick="toggleHeaderModal('turning-help-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-4 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Turning Help
+                    <button onclick="toggleHeaderModal('tracks-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-3 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+                        Tracks
+                    </button>
+
+                    <div id="tracks-modal" class="hidden absolute top-full mt-3 right-0 w-[330px] sm:w-[540px] z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
+                        <div class="w-full flex items-center justify-between gap-2 border-b border-dark-600 pb-2">
+                            <h2 class="text-sm font-bold text-white tracking-wide uppercase">Forza Motorsport Tracks (A–Z)</h2>
+                            <button onclick="toggleHeaderModal('tracks-modal')" class="text-gray-400 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded border border-dark-600 hover:border-white transition-colors">✕</button>
+                        </div>
+                        <p class="text-[11px] text-gray-400 font-mono">Click any track to load a setup check in Pit Wall Comms.</p>
+                        <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[360px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- Turns Button & Modal -->
+                <div class="relative">
+                    <button onclick="toggleHeaderModal('turning-help-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-3 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Turns
                     </button>
 
                     <div id="turning-help-modal" class="hidden absolute top-full mt-3 right-0 w-80 md:w-[460px] z-50 telemetry-panel rounded-xl p-4 flex-col items-center shadow-2xl border border-brand-blue">
@@ -134,9 +151,9 @@
                     </div>
                 </div>
 
-                <input type="password" id="api-key" placeholder="Gemini API Key" class="bg-dark-800 border border-dark-600 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-brand-green font-mono w-48">
+                <input type="password" id="api-key" placeholder="Gemini API Key" class="bg-dark-800 border border-dark-600 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-brand-green font-mono w-44">
                 
-                <div class="hidden md:flex gap-4 font-mono text-xs text-gray-400 ml-2">
+                <div class="hidden md:flex gap-4 font-mono text-xs text-gray-400 ml-1">
                     <div class="flex flex-col items-end"><span>SYS STATUS</span><span class="text-brand-green">ONLINE</span></div>
                 </div>
             </div>
@@ -388,6 +405,39 @@
         let repoToastTimer = null;
         let currentChatMode = 'engineer';
 
+        const forzaTracks = [
+            "Brands Hatch",
+            "Circuit de Barcelona-Catalunya",
+            "Circuit de Spa-Francorchamps",
+            "Daytona International Speedway",
+            "Eaglerock Speedway",
+            "Fujimi Kaido",
+            "Grand Oak Raceway",
+            "Hakone Circuit",
+            "Hockenheimring",
+            "Homestead-Miami Speedway",
+            "Indianapolis Motor Speedway",
+            "Kyalami Grand Prix Circuit",
+            "Le Mans - Circuit International de la Sarthe",
+            "Lime Rock Park",
+            "Maple Valley",
+            "Michelin Raceway Road Atlanta",
+            "Mid-Ohio Sports Car Course",
+            "Mount Panorama Circuit (Bathurst)",
+            "Mugello Circuit",
+            "Nürburgring GP",
+            "Nürburgring Nordschleife",
+            "Road America",
+            "Sebring International Raceway",
+            "Silverstone Circuit",
+            "Sunset Peninsula",
+            "Suzuka Circuit",
+            "Virginia International Raceway",
+            "Watkins Glen International Speedway",
+            "WeatherTech Raceway Laguna Seca",
+            "Yas Marina Circuit"
+        ];
+
         const panelStates = {
             feedback: { open: true, flexClass: 'lg:flex-[7]' },
             repository: { open: true, flexClass: 'lg:flex-[5]' }
@@ -397,11 +447,34 @@
             const savedKey = localStorage.getItem('forza_gemini_api_key');
             if (savedKey) apiKeyInput.value = savedKey;
             renderGarageList();
+            renderTracksList();
         });
 
         apiKeyInput.addEventListener('change', () => {
             localStorage.setItem('forza_gemini_api_key', apiKeyInput.value.trim());
         });
+
+        function renderTracksList() {
+            const grid = document.getElementById('tracks-grid');
+            if (!grid) return;
+            grid.innerHTML = forzaTracks.map(track => {
+                const safeTrack = track.replace(/'/g, "\\'");
+                return `<button onclick="selectTrack('${safeTrack}')" class="text-left text-xs font-mono text-gray-200 hover:text-black bg-dark-800 hover:bg-brand-green border border-dark-600 hover:border-brand-green rounded px-2.5 py-2 transition-colors truncate" title="${track}">${track}</button>`;
+            }).join('');
+        }
+
+        function selectTrack(trackName) {
+            toggleHeaderModal('tracks-modal');
+            if (!panelStates.feedback.open) {
+                togglePanel('feedback');
+            }
+            const inputEl = document.getElementById('chat-input');
+            if (!inputEl) return;
+            inputEl.value = `How does my setup look for ${trackName}?`;
+            inputEl.style.height = 'auto';
+            inputEl.style.height = inputEl.scrollHeight + 'px';
+            inputEl.focus();
+        }
 
         function setChatMode(mode) {
             currentChatMode = mode;
@@ -451,7 +524,7 @@
         }
 
         function toggleHeaderModal(modalId) {
-            const allModals = ['data-mgmt-modal', 'app-guide-modal', 'turning-help-modal'];
+            const allModals = ['data-mgmt-modal', 'app-guide-modal', 'tracks-modal', 'turning-help-modal'];
             allModals.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
