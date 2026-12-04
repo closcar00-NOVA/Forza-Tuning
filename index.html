@@ -275,14 +275,14 @@
                                         <label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">ABS</label>
                                         <select id="set-abs" class="garage-input py-1.5 text-sm appearance-none text-white">
                                             <option value="Off">Off</option>
-                                            <option value="On">On</option>
+                                            <option value="On" selected>On</option>
                                         </select>
                                     </div>
                                     <div class="flex flex-col gap-0.5">
                                         <label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">TCS</label>
                                         <select id="set-tcs" class="garage-input py-1.5 text-sm appearance-none text-white">
                                             <option value="Off">Off</option>
-                                            <option value="Sport">Sport</option>
+                                            <option value="Sport" selected>Sport</option>
                                             <option value="On">On</option>
                                         </select>
                                     </div>
@@ -290,15 +290,15 @@
                                         <label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">STM</label>
                                         <select id="set-stm" class="garage-input py-1.5 text-sm appearance-none text-white">
                                             <option value="Off">Off</option>
-                                            <option value="Sport">Sport</option>
+                                            <option value="Sport" selected>Sport</option>
                                             <option value="On">On</option>
                                         </select>
                                     </div>
                                     <div class="flex flex-col gap-0.5">
                                         <label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Steering</label>
                                         <select id="set-steer" class="garage-input py-1.5 text-sm appearance-none text-white">
-                                            <option value="Simulation" selected>Simulation</option>
-                                            <option value="Normal">Normal</option>
+                                            <option value="Simulation">Simulation</option>
+                                            <option value="Normal" selected>Normal</option>
                                         </select>
                                     </div>
                                 </div>
@@ -751,10 +751,10 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
             document.getElementById('set-drive').value = car.drive;
             document.getElementById('set-eng').value = car.engine;
             
-            if (document.getElementById('set-abs')) document.getElementById('set-abs').value = car.abs || 'Off';
-            if (document.getElementById('set-tcs')) document.getElementById('set-tcs').value = car.tcs || 'Off';
-            if (document.getElementById('set-stm')) document.getElementById('set-stm').value = car.stm || 'Off';
-            if (document.getElementById('set-steer')) document.getElementById('set-steer').value = car.steer || 'Simulation';
+            if (document.getElementById('set-abs')) document.getElementById('set-abs').value = car.abs || 'On';
+            if (document.getElementById('set-tcs')) document.getElementById('set-tcs').value = car.tcs || 'Sport';
+            if (document.getElementById('set-stm')) document.getElementById('set-stm').value = car.stm || 'Sport';
+            if (document.getElementById('set-steer')) document.getElementById('set-steer').value = car.steer || 'Normal';
             
             document.getElementById('set-widthF').value = car.widthF && car.widthF !== '-' ? car.widthF : '';
             document.getElementById('set-widthR').value = car.widthR && car.widthR !== '-' ? car.widthR : '';
@@ -812,10 +812,10 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
                 bias: document.getElementById('set-bias').value || 50,
                 drive: document.getElementById('set-drive').value || 'RWD',
                 engine: document.getElementById('set-eng').value || 'Front',
-                abs: document.getElementById('set-abs').value || 'Off',
-                tcs: document.getElementById('set-tcs').value || 'Off',
-                stm: document.getElementById('set-stm').value || 'Off',
-                steer: document.getElementById('set-steer').value || 'Simulation',
+                abs: document.getElementById('set-abs').value || 'On',
+                tcs: document.getElementById('set-tcs').value || 'Sport',
+                stm: document.getElementById('set-stm').value || 'Sport',
+                steer: document.getElementById('set-steer').value || 'Normal',
                 widthF: document.getElementById('set-widthF').value || '-', widthR: document.getElementById('set-widthR').value || '-',
                 rimF: document.getElementById('set-rimF').value || '-', rimR: document.getElementById('set-rimR').value || '-',
                 tireF: document.getElementById('set-tireF').value || '-', tireR: document.getElementById('set-tireR').value || '-',
@@ -866,10 +866,10 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
             document.getElementById('save-car-name').value = '';
             const inputs = document.querySelectorAll('.garage-input');
             inputs.forEach(input => input.value = '');
-            document.getElementById('set-abs').value = 'Off';
-            document.getElementById('set-tcs').value = 'Off';
-            document.getElementById('set-stm').value = 'Off';
-            document.getElementById('set-steer').value = 'Simulation';
+            document.getElementById('set-abs').value = 'On';
+            document.getElementById('set-tcs').value = 'Sport';
+            document.getElementById('set-stm').value = 'Sport';
+            document.getElementById('set-steer').value = 'Normal';
             chatHistory = [];
         }
 
