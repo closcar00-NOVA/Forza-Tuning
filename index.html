@@ -104,17 +104,43 @@
                         Guide
                     </button>
 
-                    <div id="app-guide-modal" class="hidden absolute top-full mt-3 right-0 w-80 md:w-96 z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
-                        <div class="w-full flex items-center justify-between gap-2 border-b border-dark-600 pb-2">
+                    <div id="app-guide-modal" class="hidden absolute top-full mt-3 right-0 w-80 md:w-[440px] max-h-[78vh] z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
+                        <div class="w-full flex items-center justify-between gap-2 border-b border-dark-600 pb-2 shrink-0">
                             <h2 class="text-sm font-bold text-white tracking-wide uppercase">App Quick Guide</h2>
                             <button onclick="toggleHeaderModal('app-guide-modal')" class="text-gray-400 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded border border-dark-600 hover:border-white transition-colors">✕</button>
                         </div>
-                        <ul class="flex flex-col gap-2.5 text-xs text-gray-300 font-sans leading-relaxed">
-                            <li><strong class="text-brand-gold font-mono uppercase text-[11px]">Blank = Locked:</strong> Leaving any tuning box empty tells the AI that upgrade isn't unlocked yet, so it won't suggest adjusting it.</li>
-                            <li><strong class="text-brand-blue font-mono uppercase text-[11px]">One-Click Apply & Auto-Save:</strong> Clicking an <em>Apply</em> button in chat updates the tuning box and automatically saves it to your active vehicle profile.</li>
-                            <li><strong class="text-brand-green font-mono uppercase text-[11px]">Comms Memory (CLR):</strong> Pit Wall Comms remembers your last 5 exchanges and resets automatically when you load a new car or hit <em>CLR</em>.</li>
-                            <li><strong class="text-white font-mono uppercase text-[11px]">Collapsible Workspace:</strong> Click <strong>—</strong> on either panel to tuck it away and expand the panel you're actively using.</li>
-                        </ul>
+                        <div class="overflow-y-auto pr-1 flex flex-col gap-3">
+                            <ul class="flex flex-col gap-2.5 text-xs text-gray-300 font-sans leading-relaxed">
+                                <li><strong class="text-brand-gold font-mono uppercase text-[11px]">Blank = Locked:</strong> Leaving any tuning box empty tells the AI that upgrade isn't unlocked yet, so it won't suggest adjusting it.</li>
+                                <li><strong class="text-brand-blue font-mono uppercase text-[11px]">One-Click Apply & Auto-Save:</strong> Clicking an <em>Apply</em> button in chat updates the tuning box and automatically saves it to your active vehicle profile.</li>
+                                <li><strong class="text-brand-green font-mono uppercase text-[11px]">Comms Memory (CLR):</strong> Pit Wall Comms remembers your last 5 exchanges and resets automatically when you load a new car or hit <em>CLR</em>.</li>
+                                <li><strong class="text-white font-mono uppercase text-[11px]">Collapsible Workspace:</strong> Click <strong>—</strong> on either panel to tuck it away and expand the panel you're actively using.</li>
+                            </ul>
+
+                            <hr class="border-dark-600">
+
+                            <div class="flex flex-col gap-2">
+                                <h3 class="text-[11px] font-mono font-bold text-brand-blue uppercase tracking-wider">Track Weather Key</h3>
+                                <ul class="flex flex-col gap-1.5 text-xs text-gray-300 font-sans leading-snug">
+                                    <li><strong class="text-brand-gold font-mono text-[11px]">Dry / Clear:</strong> Clear, Mostly Clear, Partly Cloudy</li>
+                                    <li><strong class="text-brand-gold font-mono text-[11px]">Dry / Overcast:</strong> Cloudy, Looming Clouds, Thunderclouds, Thin Haze, Patchy Fog, Dense Fog, Overcast Dry</li>
+                                    <li><strong class="text-brand-gold font-mono text-[11px]">Damp / Drizzle:</strong> Overcast Wet, Drizzle</li>
+                                    <li><strong class="text-brand-gold font-mono text-[11px]">Light Rain:</strong> Light Rain</li>
+                                    <li><strong class="text-brand-gold font-mono text-[11px]">Moderate Rain:</strong> Moderate Rain</li>
+                                    <li><strong class="text-brand-gold font-mono text-[11px]">Heavy Rain / Storm:</strong> Heavy Rain, Thunderstorm, Rainstorm</li>
+                                </ul>
+                            </div>
+
+                            <div class="flex flex-col gap-2 pt-1">
+                                <h3 class="text-[11px] font-mono font-bold text-brand-blue uppercase tracking-wider">Time of Day Key</h3>
+                                <ul class="flex flex-col gap-1.5 text-xs text-gray-300 font-sans leading-snug">
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Morning:</strong> Sunrise, Morning, Late Morning</li>
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Midday / Afternoon:</strong> Noon, Afternoon, Late Afternoon</li>
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Evening / Sunset:</strong> Evening, Sunset</li>
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Night:</strong> Night, Midnight</li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -125,13 +151,64 @@
                         Tracks
                     </button>
 
-                    <div id="tracks-modal" class="hidden absolute top-full mt-3 right-0 w-[330px] sm:w-[540px] z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
-                        <div class="w-full flex items-center justify-between gap-2 border-b border-dark-600 pb-2">
-                            <h2 class="text-sm font-bold text-white tracking-wide uppercase">Forza Motorsport Tracks (A–Z)</h2>
+                    <div id="tracks-modal" class="hidden absolute top-full mt-3 right-0 w-[330px] sm:w-[560px] max-h-[80vh] z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue overflow-y-auto">
+                        <div class="w-full flex items-center justify-between gap-2 border-b border-dark-600 pb-2 shrink-0">
+                            <h2 class="text-sm font-bold text-white tracking-wide uppercase">Forza Motorsport Tracks &amp; Conditions</h2>
                             <button onclick="toggleHeaderModal('tracks-modal')" class="text-gray-400 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded border border-dark-600 hover:border-white transition-colors">✕</button>
                         </div>
-                        <p class="text-[11px] text-gray-400 font-mono">Click any track to load a setup check in Pit Wall Comms.</p>
-                        <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[360px] overflow-y-auto pr-1"></div>
+                        <p class="text-[11px] text-gray-400 font-mono -mt-1">Select a track and any known race conditions below, then load into Comms.</p>
+                        <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[220px] overflow-y-auto pr-1"></div>
+
+                        <!-- Track Conditions Section -->
+                        <div class="border-t border-dark-600 pt-3 flex flex-col gap-2.5 shrink-0">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-mono font-bold text-brand-blue uppercase tracking-wider">Track Conditions (Optional)</span>
+                                <button onclick="clearActiveSession()" class="text-[10px] font-mono text-brand-red hover:underline uppercase">Clear Session</button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                                <div class="flex flex-col gap-1">
+                                    <label class="text-[10px] text-brand-orange uppercase tracking-wider font-semibold">Weather</label>
+                                    <select id="cond-weather" onchange="updateSessionConditions()" class="garage-input py-1.5 text-xs appearance-none text-white">
+                                        <option value="">— Unspecified —</option>
+                                        <option value="Dry / Clear">Dry / Clear</option>
+                                        <option value="Dry / Overcast">Dry / Overcast</option>
+                                        <option value="Damp / Drizzle">Damp / Drizzle</option>
+                                        <option value="Light Rain">Light Rain</option>
+                                        <option value="Moderate Rain">Moderate Rain</option>
+                                        <option value="Heavy Rain / Storm">Heavy Rain / Storm</option>
+                                    </select>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label class="text-[10px] text-brand-orange uppercase tracking-wider font-semibold">Time of Day</label>
+                                    <select id="cond-time" onchange="updateSessionConditions()" class="garage-input py-1.5 text-xs appearance-none text-white">
+                                        <option value="">— Unspecified —</option>
+                                        <option value="Morning">Morning</option>
+                                        <option value="Midday / Afternoon">Midday / Afternoon</option>
+                                        <option value="Evening / Sunset">Evening / Sunset</option>
+                                        <option value="Night">Night</option>
+                                    </select>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label class="text-[10px] text-brand-orange uppercase tracking-wider font-semibold">Track Temp (°F)</label>
+                                    <input type="number" id="cond-temp" oninput="updateSessionConditions()" placeholder="e.g., 78" class="garage-input py-1.5 text-xs text-white">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label class="text-[10px] text-brand-orange uppercase tracking-wider font-semibold">Race Tire</label>
+                                    <select id="cond-tire" onchange="updateSessionConditions()" class="garage-input py-1.5 text-xs appearance-none text-white">
+                                        <option value="">N/A</option>
+                                        <option value="Soft">Soft</option>
+                                        <option value="Medium">Medium</option>
+                                        <option value="Hard">Hard</option>
+                                        <option value="Wet">Wet</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button onclick="loadSessionIntoComms()" class="w-full bg-brand-green text-black font-bold font-mono text-xs py-2 rounded uppercase tracking-widest hover:opacity-85 transition-opacity mt-1">
+                                Load into Comms
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -185,6 +262,15 @@
                             <button onclick="toggleCommsHelp()" title="How Engineer & Mechanic work" class="text-xs text-brand-blue hover:text-black hover:bg-brand-blue font-mono font-bold border border-dark-600 hover:border-brand-blue rounded px-2 py-1 transition-colors">?</button>
                             <button onclick="togglePanel('feedback')" title="Collapse panel" class="text-gray-400 hover:text-white font-mono text-xs px-2 py-1 rounded border border-dark-600 hover:border-gray-400 transition-colors ml-0.5">—</button>
                         </div>
+                    </div>
+
+                    <!-- Active Session Strip (Shown when Track or Conditions are active) -->
+                    <div id="active-session-bar" class="hidden px-4 py-1.5 bg-dark-900/95 border-b border-brand-blue/40 items-center justify-between gap-2 shrink-0">
+                        <div onclick="toggleHeaderModal('tracks-modal')" title="Click to edit track & conditions" class="flex items-center gap-2 min-w-0 cursor-pointer group">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0"></span>
+                            <div id="active-session-text" class="text-[11px] font-mono text-gray-200 truncate group-hover:text-white transition-colors"></div>
+                        </div>
+                        <button onclick="clearActiveSession()" title="Clear active track & conditions" class="text-gray-400 hover:text-brand-red font-mono text-[11px] px-1.5 py-0.5 rounded hover:bg-dark-800 transition-colors shrink-0">✕</button>
                     </div>
 
                     <!-- Comms Persona Help Popover -->
@@ -305,11 +391,24 @@
 
                                 <div class="flex flex-col">
                                     <!-- Upgrades -->
-                                    <div class="grid grid-cols-2 gap-x-3 gap-y-2 pb-4 mb-4 border-b-2 border-[#7ed957]">
-                                        <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Tire Width F</label><input type="text" id="set-widthF" class="garage-input py-1 text-sm"></div>
-                                        <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Tire Width R</label><input type="text" id="set-widthR" class="garage-input py-1 text-sm"></div>
-                                        <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Rim Size F</label><input type="text" id="set-rimF" class="garage-input py-1 text-sm"></div>
-                                        <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Rim Size R</label><input type="text" id="set-rimR" class="garage-input py-1 text-sm"></div>
+                                    <div class="flex flex-col gap-2 pb-4 mb-4 border-b-2 border-[#7ed957]">
+                                        <div class="flex flex-col gap-0.5">
+                                            <label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Tire Upgrade</label>
+                                            <select id="set-tireUpgrade" class="garage-input py-1.5 text-sm appearance-none text-white">
+                                                <option value="">...</option>
+                                                <option value="Stock" selected>Stock</option>
+                                                <option value="Street">Street</option>
+                                                <option value="Sport">Sport</option>
+                                                <option value="Race">Race</option>
+                                                <option value="Drag">Drag</option>
+                                            </select>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-x-3 gap-y-2">
+                                            <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Tire Width F</label><input type="text" id="set-widthF" class="garage-input py-1 text-sm"></div>
+                                            <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Tire Width R</label><input type="text" id="set-widthR" class="garage-input py-1 text-sm"></div>
+                                            <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Rim Size F</label><input type="text" id="set-rimF" class="garage-input py-1 text-sm"></div>
+                                            <div class="flex flex-col gap-0.5"><label class="text-[12px] font-medium text-brand-orange font-montserrat uppercase tracking-[0.15em]">Rim Size R</label><input type="text" id="set-rimR" class="garage-input py-1 text-sm"></div>
+                                        </div>
                                     </div>
                                     
                                     <!-- Tuning: Tires -->
@@ -426,6 +525,14 @@
         let repoToastTimer = null;
         let currentChatMode = 'engineer';
 
+        let activeSession = {
+            track: '',
+            weather: '',
+            time: '',
+            temp: '',
+            raceTire: ''
+        };
+
         const forzaTracks = [
             "Brands Hatch",
             "Circuit de Barcelona-Catalunya",
@@ -469,6 +576,7 @@
             if (savedKey) apiKeyInput.value = savedKey;
             renderGarageList();
             renderTracksList();
+            renderActiveSessionBar();
         });
 
         apiKeyInput.addEventListener('change', () => {
@@ -480,21 +588,98 @@
             if (!grid) return;
             grid.innerHTML = forzaTracks.map(track => {
                 const safeTrack = track.replace(/'/g, "\\'");
-                return `<button onclick="selectTrack('${safeTrack}')" class="text-left text-xs font-mono text-gray-200 hover:text-black bg-dark-800 hover:bg-brand-green border border-dark-600 hover:border-brand-green rounded px-2.5 py-2 transition-colors truncate" title="${track}">${track}</button>`;
+                const isSelected = activeSession.track === track;
+                const stateClasses = isSelected
+                    ? 'bg-brand-green text-black border-brand-green font-bold'
+                    : 'text-gray-200 hover:text-black bg-dark-800 hover:bg-brand-green border-dark-600 hover:border-brand-green';
+                return `<button onclick="selectTrack('${safeTrack}')" class="text-left text-xs font-mono border rounded px-2.5 py-2 transition-colors truncate ${stateClasses}" title="${track}">${track}</button>`;
             }).join('');
         }
 
         function selectTrack(trackName) {
+            activeSession.track = activeSession.track === trackName ? '' : trackName;
+            renderTracksList();
+            renderActiveSessionBar();
+        }
+
+        function updateSessionConditions() {
+            activeSession.weather = document.getElementById('cond-weather')?.value || '';
+            activeSession.time = document.getElementById('cond-time')?.value || '';
+            activeSession.temp = document.getElementById('cond-temp')?.value.trim() || '';
+            activeSession.raceTire = document.getElementById('cond-tire')?.value || '';
+            renderActiveSessionBar();
+        }
+
+        function renderActiveSessionBar() {
+            const bar = document.getElementById('active-session-bar');
+            const textEl = document.getElementById('active-session-text');
+            if (!bar || !textEl) return;
+
+            const parts = [];
+            if (activeSession.track) parts.push(`<span class="text-brand-gold font-bold">${activeSession.track}</span>`);
+            if (activeSession.weather) parts.push(`<span class="text-brand-blue">${activeSession.weather}</span>`);
+            if (activeSession.temp) parts.push(`<span>${activeSession.temp}°F</span>`);
+            if (activeSession.time) parts.push(`<span>${activeSession.time}</span>`);
+            if (activeSession.raceTire) parts.push(`<span class="text-brand-green">${activeSession.raceTire} Tires</span>`);
+
+            if (parts.length === 0) {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+                textEl.innerHTML = '';
+            } else {
+                textEl.innerHTML = parts.join('<span class="text-gray-500 mx-1.5">•</span>');
+                bar.classList.remove('hidden');
+                bar.classList.add('flex');
+            }
+        }
+
+        function clearActiveSession() {
+            activeSession = { track: '', weather: '', time: '', temp: '', raceTire: '' };
+            const weatherEl = document.getElementById('cond-weather');
+            const timeEl = document.getElementById('cond-time');
+            const tempEl = document.getElementById('cond-temp');
+            const tireEl = document.getElementById('cond-tire');
+            if (weatherEl) weatherEl.value = '';
+            if (timeEl) timeEl.value = '';
+            if (tempEl) tempEl.value = '';
+            if (tireEl) tireEl.value = '';
+            renderTracksList();
+            renderActiveSessionBar();
+        }
+
+        function loadSessionIntoComms() {
+            updateSessionConditions();
             toggleHeaderModal('tracks-modal');
             if (!panelStates.feedback.open) {
                 togglePanel('feedback');
             }
             const inputEl = document.getElementById('chat-input');
             if (!inputEl) return;
-            inputEl.value = `How does my setup look for ${trackName}?`;
+
+            const hasConditions = activeSession.weather || activeSession.temp || activeSession.time || activeSession.raceTire;
+            if (activeSession.track && hasConditions) {
+                inputEl.value = `How does my setup look for ${activeSession.track} under these track conditions?`;
+            } else if (activeSession.track) {
+                inputEl.value = `How does my setup look for ${activeSession.track}?`;
+            } else if (hasConditions) {
+                inputEl.value = `How does my setup look for these track conditions?`;
+            }
+
             inputEl.style.height = 'auto';
             inputEl.style.height = inputEl.scrollHeight + 'px';
             inputEl.focus();
+        }
+
+        function getActiveSessionContext() {
+            const lines = [];
+            if (activeSession.track) lines.push(`Track: ${activeSession.track}`);
+            if (activeSession.weather) lines.push(`Weather: ${activeSession.weather}`);
+            if (activeSession.temp) lines.push(`Track Temperature: ${activeSession.temp}°F`);
+            if (activeSession.time) lines.push(`Time of Day: ${activeSession.time}`);
+            if (activeSession.raceTire) lines.push(`Active Race Tire Compound (game-locked for this race): ${activeSession.raceTire}`);
+
+            if (lines.length === 0) return '';
+            return `\n\nActive Race Session Details (base your feedback on whatever details are provided here):\n${lines.join('\n')}`;
         }
 
         function setChatMode(mode) {
@@ -665,7 +850,9 @@
                 let v = document.getElementById(id).value.trim();
                 return (v === '' || v === '-') ? 'LOCKED' : v;
             };
+            const tireUpgrade = document.getElementById('set-tireUpgrade')?.value || 'Unspecified';
             return `Available Tuning Options:
+Tire Compound Upgrade: ${tireUpgrade}
 Tire Width (F/R): ${getVal('set-widthF')} / ${getVal('set-widthR')}
 Rim Size (F/R): ${getVal('set-rimF')} / ${getVal('set-rimR')}
 Tire Pressures (F/R): ${getVal('set-tireF')} / ${getVal('set-tireR')}
@@ -755,6 +942,7 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
             if (document.getElementById('set-tcs')) document.getElementById('set-tcs').value = car.tcs || 'Sport';
             if (document.getElementById('set-stm')) document.getElementById('set-stm').value = car.stm || 'Sport';
             if (document.getElementById('set-steer')) document.getElementById('set-steer').value = car.steer || 'Normal';
+            if (document.getElementById('set-tireUpgrade')) document.getElementById('set-tireUpgrade').value = car.tireUpgrade || '';
             
             document.getElementById('set-widthF').value = car.widthF && car.widthF !== '-' ? car.widthF : '';
             document.getElementById('set-widthR').value = car.widthR && car.widthR !== '-' ? car.widthR : '';
@@ -816,6 +1004,7 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
                 tcs: document.getElementById('set-tcs').value || 'Sport',
                 stm: document.getElementById('set-stm').value || 'Sport',
                 steer: document.getElementById('set-steer').value || 'Normal',
+                tireUpgrade: document.getElementById('set-tireUpgrade').value || '',
                 widthF: document.getElementById('set-widthF').value || '-', widthR: document.getElementById('set-widthR').value || '-',
                 rimF: document.getElementById('set-rimF').value || '-', rimR: document.getElementById('set-rimR').value || '-',
                 tireF: document.getElementById('set-tireF').value || '-', tireR: document.getElementById('set-tireR').value || '-',
@@ -864,12 +1053,13 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
         function clearForm() {
             document.getElementById('edit-id').value = '';
             document.getElementById('save-car-name').value = '';
-            const inputs = document.querySelectorAll('.garage-input');
+            const inputs = document.querySelectorAll('#panel-repository .garage-input');
             inputs.forEach(input => input.value = '');
             document.getElementById('set-abs').value = 'On';
             document.getElementById('set-tcs').value = 'Sport';
             document.getElementById('set-stm').value = 'Sport';
             document.getElementById('set-steer').value = 'Normal';
+            document.getElementById('set-tireUpgrade').value = 'Stock';
             chatHistory = [];
         }
 
@@ -985,15 +1175,16 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
             chatBox.scrollTop = chatBox.scrollHeight;
 
             const liveSetup = getLiveSetupInfo();
+            const sessionContext = getActiveSessionContext();
             const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${apiKey}`;
             
             const chatMode = currentChatMode;
             let chatPrompt = "";
             
             if (chatMode === "engineer") {
-                chatPrompt = `You are a Forza race engineer communicating via radio. Keep responses to 1-2 brief sentences. Be direct and use racing terminology. You are tuning a ${hp}HP ${makeModel}, ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\n${liveSetup}\n\nCRITICAL RULE: Review the 'Available Tuning Options' provided. If a component is listed as 'LOCKED', do not suggest adjusting it. Only suggest changes to unlocked components.\n\nNEW RULE: If you suggest adjusting a tuning setting to a specific numerical value, you MUST append a hidden data tag to the very end of your response formatted exactly like this: [[ComponentName|ExactNumber]]. For example: [[Brake Pressure|85]] or [[Rear Anti-Roll Bar|15.0]] [[Rear Bump Damping|4.2]]. Put each change in its own separate [[...]] tag separated by a space. Do not use ranges in the data tag, pick one specific optimal number with raw digits only (no % or psi).`;
+                chatPrompt = `You are a Forza race engineer communicating via radio. Keep responses to 1-2 brief sentences. Be direct and use racing terminology. You are tuning a ${hp}HP ${makeModel}, ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\n${liveSetup}${sessionContext}\n\nCRITICAL RULE: Review the 'Available Tuning Options' provided. If a component is listed as 'LOCKED', do not suggest adjusting it. Only suggest changes to unlocked components.\n\nNEW RULE: If you suggest adjusting a tuning setting to a specific numerical value, you MUST append a hidden data tag to the very end of your response formatted exactly like this: [[ComponentName|ExactNumber]]. For example: [[Brake Pressure|85]] or [[Rear Anti-Roll Bar|15.0]] [[Rear Bump Damping|4.2]]. Put each change in its own separate [[...]] tag separated by a space. Do not use ranges in the data tag, pick one specific optimal number with raw digits only (no % or psi).`;
             } else {
-                chatPrompt = `You are a Forza Chief Mechanic having a natural back-and-forth conversation with the driver. You are working on a ${hp}HP ${makeModel}, weighing ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\nCurrent setup (LOCKED means not upgraded/adjustable): \n${liveSetup}\n\nSTYLE, MEMORY & APPLY RULES:
+                chatPrompt = `You are a Forza Chief Mechanic having a natural back-and-forth conversation with the driver. You are working on a ${hp}HP ${makeModel}, weighing ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\nCurrent setup (LOCKED means not upgraded/adjustable): \n${liveSetup}${sessionContext}\n\nSTYLE, MEMORY & APPLY RULES:
 1. Answer the driver's specific question directly in a relaxed, conversational tone (1-2 sentences).
 2. Follow with 2-3 short, scannable bullet points (using "-") highlighting key things to consider. Avoid dense walls of text.
 3. NEVER repeat advice or upgrades you already suggested earlier in the conversation.
