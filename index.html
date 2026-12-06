@@ -104,7 +104,7 @@
                         Guide
                     </button>
 
-                    <div id="app-guide-modal" class="hidden absolute top-full mt-3 right-0 w-80 md:w-[440px] max-h-[78vh] z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
+                    <div id="app-guide-modal" class="hidden absolute top-full mt-3 right-0 w-[90vw] sm:w-[540px] md:w-[600px] max-h-[78vh] z-50 telemetry-panel rounded-xl p-4 flex-col gap-3 shadow-2xl border border-brand-blue">
                         <div class="w-full flex items-center justify-between gap-2 border-b border-dark-600 pb-2 shrink-0">
                             <h2 class="text-sm font-bold text-white tracking-wide uppercase">App Quick Guide</h2>
                             <button onclick="toggleHeaderModal('app-guide-modal')" class="text-gray-400 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded border border-dark-600 hover:border-white transition-colors">✕</button>
@@ -134,10 +134,10 @@
                             <div class="flex flex-col gap-2 pt-1">
                                 <h3 class="text-[11px] font-mono font-bold text-brand-blue uppercase tracking-wider">Time of Day Key</h3>
                                 <ul class="flex flex-col gap-1.5 text-xs text-gray-300 font-sans leading-snug">
-                                    <li><strong class="text-brand-green font-mono text-[11px]">Morning:</strong> Sunrise, Morning, Late Morning</li>
-                                    <li><strong class="text-brand-green font-mono text-[11px]">Midday / Afternoon:</strong> Noon, Afternoon, Late Afternoon</li>
-                                    <li><strong class="text-brand-green font-mono text-[11px]">Evening / Sunset:</strong> Evening, Sunset</li>
-                                    <li><strong class="text-brand-green font-mono text-[11px]">Night:</strong> Night, Midnight</li>
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Morning:</strong> Sunrise, Morning, Late Morning <span class="text-gray-400 font-mono text-[11px]">(6:00 AM – 11:30 AM)</span></li>
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Midday / Afternoon:</strong> Noon, Afternoon, Late Afternoon <span class="text-gray-400 font-mono text-[11px]">(12:00 PM – 5:30 PM)</span></li>
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Evening / Sunset:</strong> Sunset, Evening <span class="text-gray-400 font-mono text-[11px]">(6:00 PM – 9:00 PM)</span></li>
+                                    <li><strong class="text-brand-green font-mono text-[11px]">Night:</strong> Night, Midnight, Pre-Dawn <span class="text-gray-400 font-mono text-[11px]">(9:30 PM – 5:30 AM)</span></li>
                                 </ul>
                             </div>
                         </div>
