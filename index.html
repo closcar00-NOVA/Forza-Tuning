@@ -112,8 +112,8 @@
                         </div>
                         <div class="overflow-y-auto pr-1 flex flex-col gap-3">
                             <ul class="flex flex-col gap-2.5 text-xs text-gray-300 font-sans leading-relaxed">
-                                <li><strong class="text-brand-gold font-mono uppercase text-[11px]">Blank = Locked:</strong> Leaving any tuning box empty tells the AI that upgrade isn't unlocked yet, so it won't suggest adjusting it.</li>
-                                <li><strong class="text-brand-blue font-mono uppercase text-[11px]">One-Click Apply & Auto-Save:</strong> Clicking an <em>Apply</em> button in chat updates the tuning box and automatically saves it to your active vehicle profile.</li>
+                                <li><strong class="text-brand-gold font-mono uppercase text-[11px]">Blank = Locked:</strong> Leaving any tuning box empty tells the Chief Mechanic that upgrade isn't unlocked yet, so it won't suggest adjusting it.</li>
+                                <li><strong class="text-brand-blue font-mono uppercase text-[11px]">One-Click Apply & Auto-Save:</strong> Clicking a recommended tuning button in chat updates the tuning box and automatically saves it to your active vehicle profile.</li>
                                 <li><strong class="text-brand-green font-mono uppercase text-[11px]">Comms Memory (CLR):</strong> Pit Wall Comms remembers your last 5 exchanges and resets automatically when you load a new car or hit <em>CLR</em>.</li>
                                 <li><strong class="text-white font-mono uppercase text-[11px]">Collapsible Workspace:</strong> Click <strong>—</strong> on either panel to tuck it away and expand the panel you're actively using.</li>
                             </ul>
@@ -255,12 +255,10 @@
                         <div class="flex items-center gap-2.5">
                             <div class="w-2.5 h-2.5 bg-brand-green rounded-full shrink-0"></div>
                             <h2 class="text-base md:text-lg font-extrabold text-white tracking-widest uppercase font-mono">Pit Wall Comms</h2>
+                            <span class="hidden sm:inline-block text-[10px] font-mono font-bold text-brand-gold bg-dark-800 border border-brand-gold/40 rounded px-2 py-0.5 uppercase tracking-wider">Chief Mechanic</span>
                         </div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
+                        <div class="flex items-center gap-1.5">
                             <button onclick="clearChat()" title="Clear chat memory" class="text-[10px] text-gray-400 hover:text-brand-red font-mono uppercase border border-dark-600 hover:border-brand-red rounded px-2 py-1.5 transition-colors">CLR</button>
-                            <button id="btn-mode-engineer" onclick="setChatMode('engineer')" class="bg-dark-800 border border-brand-gold text-[11px] font-bold text-brand-gold font-mono rounded px-2.5 py-1.5 uppercase tracking-wider transition-colors cursor-pointer">Tuning Engineer</button>
-                            <button id="btn-mode-mechanic" onclick="setChatMode('mechanic')" class="bg-dark-800 border border-dark-600 text-[11px] font-bold text-white hover:border-gray-400 font-mono rounded px-2.5 py-1.5 uppercase tracking-wider transition-colors cursor-pointer">Chief Mechanic</button>
-                            <button onclick="toggleCommsHelp()" title="How Engineer & Mechanic work" class="text-xs text-brand-blue hover:text-black hover:bg-brand-blue font-mono font-bold border border-dark-600 hover:border-brand-blue rounded px-2 py-1 transition-colors">?</button>
                             <button onclick="togglePanel('feedback')" title="Collapse panel" class="text-gray-400 hover:text-white font-mono text-xs px-2 py-1 rounded border border-dark-600 hover:border-gray-400 transition-colors ml-0.5">—</button>
                         </div>
                     </div>
@@ -273,27 +271,13 @@
                         </div>
                         <button onclick="clearActiveSession()" title="Clear active track & conditions" class="text-gray-400 hover:text-brand-red font-mono text-[11px] px-1.5 py-0.5 rounded hover:bg-dark-800 transition-colors shrink-0">✕</button>
                     </div>
-
-                    <!-- Comms Persona Help Popover -->
-                    <div id="comms-help-modal" class="hidden absolute top-16 left-4 right-4 z-30 bg-dark-900 border border-brand-blue rounded-lg p-4 shadow-2xl flex-col gap-2.5">
-                        <div class="flex justify-between items-center border-b border-dark-600 pb-1.5">
-                            <span class="text-xs font-mono font-bold text-brand-blue uppercase tracking-wider">Pit Wall Roles</span>
-                            <button onclick="toggleCommsHelp()" class="text-gray-400 hover:text-white font-mono text-xs px-1">✕</button>
-                        </div>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            <strong class="text-brand-gold">Tuning Engineer:</strong> Short, punchy radio calls focused on immediate numerical fixes for handling issues. Best for quick mid-session adjustments.
-                        </p>
-                        <p class="text-sm text-gray-300 leading-relaxed">
-                            <strong class="text-brand-green">Chief Mechanic:</strong> Conversational, bulleted advisor for talking through driving style, overall balance, and upgrade paths—while still giving one-click <em>Apply</em> numbers for unlocked parts.
-                        </p>
-                    </div>
                     
                     <div class="chat-messages flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-dark-800/40" id="chat-box">
-                        <div class="chat-msg bot">Engineer: Comms check. Describe how the car feels on track or ask a setup question below.</div>
+                        <div class="chat-msg bot"><strong class="text-white">Mechanic:</strong> Comms check. Describe how the car feels on track or ask a setup question below.</div>
                     </div>
 
                     <div class="p-3 border-t border-dark-600 bg-dark-800 flex items-end gap-2.5 shrink-0 rounded-b-xl">
-                        <textarea id="chat-input" rows="2" placeholder="Describe handling issues or ask your engineer / mechanic..." class="flex-grow bg-dark-700 border border-dark-600 rounded px-3 py-2 text-[15px] leading-relaxed text-white focus:outline-none focus:border-brand-green font-mono resize-none min-h-[72px] max-h-[200px] overflow-y-auto transition-all" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px';" onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendChatMessage(); }"></textarea>
+                        <textarea id="chat-input" rows="2" placeholder="Describe handling issues or ask your Chief Mechanic..." class="flex-grow bg-dark-700 border border-dark-600 rounded px-3 py-2 text-[15px] leading-relaxed text-white focus:outline-none focus:border-brand-green font-mono resize-none min-h-[72px] max-h-[200px] overflow-y-auto transition-all" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px';" onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendChatMessage(); }"></textarea>
                         <button onclick="sendChatMessage()" class="bg-brand-green text-black px-5 py-2.5 rounded font-bold hover:opacity-80 min-h-[44px] text-sm tracking-wider shrink-0 self-end">SEND</button>
                     </div>
                 </div>
@@ -524,7 +508,6 @@
         let isCommsActive = false;
         let chatHistory = [];
         let repoToastTimer = null;
-        let currentChatMode = 'engineer';
 
         let activeSession = {
             track: '',
@@ -793,25 +776,6 @@
             return `\n\nActive Race Session Details (base your feedback on whatever details are provided here):\n${lines.join('\n')}`;
         }
 
-        function setChatMode(mode) {
-            currentChatMode = mode;
-            const btnEng = document.getElementById('btn-mode-engineer');
-            const btnMech = document.getElementById('btn-mode-mechanic');
-            if (!btnEng || !btnMech) return;
-
-            if (mode === 'engineer') {
-                btnEng.classList.add('border-brand-gold', 'text-brand-gold');
-                btnEng.classList.remove('border-dark-600', 'text-white', 'hover:border-gray-400');
-                btnMech.classList.remove('border-brand-gold', 'text-brand-gold');
-                btnMech.classList.add('border-dark-600', 'text-white', 'hover:border-gray-400');
-            } else {
-                btnMech.classList.add('border-brand-gold', 'text-brand-gold');
-                btnMech.classList.remove('border-dark-600', 'text-white', 'hover:border-gray-400');
-                btnEng.classList.remove('border-brand-gold', 'text-brand-gold');
-                btnEng.classList.add('border-dark-600', 'text-white', 'hover:border-gray-400');
-            }
-        }
-
         function showRepoToast(message, type = 'success') {
             const toast = document.getElementById('repo-toast');
             const msgEl = document.getElementById('repo-toast-msg');
@@ -861,18 +825,6 @@
             });
         }
 
-        function toggleCommsHelp() {
-            const modal = document.getElementById('comms-help-modal');
-            if (!modal) return;
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
         function toggleRepoHelp() {
             const modal = document.getElementById('repo-help-modal');
             if (!modal) return;
@@ -916,7 +868,7 @@
         function clearChat() {
             chatHistory = [];
             const chatBox = document.getElementById('chat-box');
-            chatBox.innerHTML = `<div class="chat-msg bot">Engineer: Comms reset. Ready for your next question.</div>`;
+            chatBox.innerHTML = `<div class="chat-msg bot"><strong class="text-white">Mechanic:</strong> Comms reset. Ready for your next question.</div>`;
         }
 
         function toggleSavedProfiles() {
@@ -1256,7 +1208,7 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
 
         async function sendChatMessage() {
             if (isCommsActive) {
-                alert("Engineer is currently processing a request. Please wait.");
+                alert("Chief Mechanic is currently processing a request. Please wait.");
                 return;
             }
 
@@ -1291,19 +1243,12 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
             const sessionContext = getActiveSessionContext();
             const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${apiKey}`;
             
-            const chatMode = currentChatMode;
-            let chatPrompt = "";
-            
-            if (chatMode === "engineer") {
-                chatPrompt = `You are a Forza race engineer communicating via radio. Keep responses to 1-2 brief sentences. Be direct and use racing terminology. You are tuning a ${hp}HP ${makeModel}, ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\n${liveSetup}${sessionContext}\n\nCRITICAL RULE: Review the 'Available Tuning Options' provided. If a component is listed as 'LOCKED', do not suggest adjusting it. Only suggest changes to unlocked components.\n\nNEW RULE: If you suggest adjusting a tuning setting to a specific numerical value, you MUST append a hidden data tag to the very end of your response formatted exactly like this: [[ComponentName|ExactNumber]]. For example: [[Brake Pressure|85]] or [[Rear Anti-Roll Bar|15.0]] [[Rear Bump Damping|4.2]]. Put each change in its own separate [[...]] tag separated by a space. Do not use ranges in the data tag, pick one specific optimal number with raw digits only (no % or psi).`;
-            } else {
-                chatPrompt = `You are a Forza Chief Mechanic having a natural back-and-forth conversation with the driver. You are working on a ${hp}HP ${makeModel}, weighing ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\nCurrent setup (LOCKED means not upgraded/adjustable): \n${liveSetup}${sessionContext}\n\nSTYLE, MEMORY & APPLY RULES:
+            const chatPrompt = `You are a Forza Chief Mechanic having a natural back-and-forth conversation with the driver. You are working on a ${hp}HP ${makeModel}, weighing ${weight}lbs (${bias}% Front Weight Distribution, ${drivetrain}, ${enginePos} engine). \n\nCurrent setup (LOCKED means not upgraded/adjustable): \n${liveSetup}${sessionContext}\n\nSTYLE, MEMORY & APPLY RULES:
 1. Answer the driver's specific question directly in a relaxed, conversational tone (1-2 sentences).
-2. Follow with 2-3 short, scannable bullet points (using "-") highlighting key things to consider. Avoid dense walls of text.
+2. Follow with 2-3 short, scannable bullet points (using "-") explaining why each change helps—factoring in track layout, weather, temperature, and tire compound when provided. Avoid dense walls of text.
 3. NEVER repeat advice or upgrades you already suggested earlier in the conversation.
 4. Do NOT push upgrades on every turn—only mention upgrades if the driver asks or it directly solves a bottleneck, and immediately drop any upgrade the driver says isn't available for this car.
 5. EXACT NUMBERS & APPLY BUTTONS: Whenever you suggest adjusting an UNLOCKED tuning setting, commit to ONE exact optimal number (never give a range like "52%-54%"). At the very end of your response, append a hidden data tag for each unlocked setting you recommend formatted exactly like: [[ComponentName|ExactNumber]] (raw digits only, no units like % or psi). For example: [[Brake Bias|53]] [[Diff Decel|22]] [[Diff Accel|42]]. Put each setting in its own separate [[...]] tag separated by a space. ONLY generate tags for components that are NOT listed as LOCKED.`;
-            }
 
             const requestContents = [
                 ...chatHistory,
@@ -1334,7 +1279,7 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
                         const inputId = mapComponentToId(compName);
                         if (inputId) {
                             const safeVal = newVal.replace(/'/g, "\\'");
-                            actionButtons += `<button onclick="applyTuningValue('${inputId}', '${safeVal}', this)" class="bg-brand-blue text-black font-nunito font-normal text-xs py-1.5 px-3 rounded uppercase tracking-wide hover:bg-white transition-colors w-fit border border-white shadow-lg mt-2 mr-2">Apply ${compName}: <span class="font-bold">${newVal}</span></button>`;
+                            actionButtons += `<button onclick="applyTuningValue('${inputId}', '${safeVal}', this)" class="bg-brand-blue text-black font-nunito font-normal text-xs py-1.5 px-3 rounded uppercase tracking-wide hover:bg-white transition-colors w-fit border border-white shadow-lg mt-2 mr-2">${compName}: <span class="font-bold">${newVal}</span></button>`;
                         }
                     };
 
@@ -1363,8 +1308,7 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
                         .replace(/^\s*[\*\-]\s+/gm, '• ')
                         .replace(/\n/g, '<br>');
 
-                    let prefix = chatMode === "engineer" ? "Engineer:" : "Mechanic:";
-                    chatBox.insertAdjacentHTML('beforeend', `<div class="chat-msg bot flex flex-col gap-1"><div><strong class="text-white">${prefix}</strong> ${formattedText}</div><div class="flex flex-wrap">${actionButtons}</div></div>`);
+                    chatBox.insertAdjacentHTML('beforeend', `<div class="chat-msg bot flex flex-col gap-1"><div><strong class="text-white">Mechanic:</strong> ${formattedText}</div><div class="flex flex-wrap">${actionButtons}</div></div>`);
                 } else {
                     const errorData = await response.json().catch(() => ({}));
                     const errMsg = errorData?.error?.message || response.statusText;
