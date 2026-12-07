@@ -17,13 +17,14 @@
                         sans: ['Inter', 'sans-serif'],
                         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
                         montserrat: ['Montserrat', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@500;600;700&family=Nunito:wght@400;500;700&display=swap');
         
         body {
             background-color: #0a0a0c; color: #e2e8f0;
@@ -952,7 +953,8 @@
             if (btnEl) {
                 btnEl.innerText = autoSaved ? 'APPLIED & SAVED ✓' : 'APPLIED ✓';
                 btnEl.disabled = true;
-                btnEl.classList.add('opacity-50', 'cursor-not-allowed');
+                btnEl.classList.remove('border-white', 'font-nunito', 'font-normal', 'text-xs', 'tracking-wide', 'hover:bg-white');
+                btnEl.classList.add('border-black', 'font-mono', 'font-bold', 'text-[10px]', 'tracking-widest', 'opacity-50', 'cursor-not-allowed');
             }
         }
 
@@ -1332,7 +1334,7 @@ Driving Assists: ABS ${document.getElementById('set-abs').value}, TCS ${document
                         const inputId = mapComponentToId(compName);
                         if (inputId) {
                             const safeVal = newVal.replace(/'/g, "\\'");
-                            actionButtons += `<button onclick="applyTuningValue('${inputId}', '${safeVal}', this)" class="bg-brand-blue text-black font-bold font-mono text-[10px] py-1.5 px-3 rounded uppercase tracking-widest hover:bg-white transition-colors w-fit border border-black shadow-lg mt-2 mr-2">Apply ${compName}: ${newVal}</button>`;
+                            actionButtons += `<button onclick="applyTuningValue('${inputId}', '${safeVal}', this)" class="bg-brand-blue text-black font-nunito font-normal text-xs py-1.5 px-3 rounded uppercase tracking-wide hover:bg-white transition-colors w-fit border border-white shadow-lg mt-2 mr-2">Apply ${compName}: <span class="font-bold">${newVal}</span></button>`;
                         }
                     };
 
