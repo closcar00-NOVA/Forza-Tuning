@@ -213,6 +213,24 @@
                     </div>
                 </div>
 
+                <!-- HP Upgrades Button & Modal -->
+                <div class="relative">
+                    <button onclick="toggleHeaderModal('hp-upgrades-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-3 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        HP Upgrades
+                    </button>
+
+                    <div id="hp-upgrades-modal" class="hidden absolute top-full mt-3 right-0 w-[90vw] sm:w-[480px] md:w-[540px] max-h-[84vh] z-50 telemetry-panel rounded-xl p-4 flex-col items-center shadow-2xl border border-brand-blue">
+                        <div class="w-full flex items-center justify-between gap-2 mb-3 border-b border-dark-600 pb-2 shrink-0">
+                            <h2 class="text-sm font-bold text-white tracking-wide uppercase">HP Upgrades Reference</h2>
+                            <button onclick="toggleHeaderModal('hp-upgrades-modal')" class="text-gray-400 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded border border-dark-600 hover:border-white transition-colors">✕</button>
+                        </div>
+                        <div class="w-full min-h-0 flex-1 overflow-y-auto">
+                            <img src="HP Upgrades.png" alt="HP Upgrades Reference" onclick="toggleUpgradeZoom(this)" title="Click to toggle full-width zoom" class="block mx-auto max-h-[72vh] w-auto max-w-full object-contain rounded-lg border border-dark-600 bg-dark-900 cursor-zoom-in">
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Turns Button & Modal -->
                 <div class="relative">
                     <button onclick="toggleHeaderModal('turning-help-modal')" class="bg-dark-700 hover:bg-brand-blue text-brand-blue hover:text-black border border-brand-blue font-bold py-1.5 px-3 rounded transition-colors duration-200 uppercase tracking-widest text-xs flex items-center gap-1.5">
@@ -804,9 +822,20 @@
             if (repoToastTimer) clearTimeout(repoToastTimer);
         }
 
+        function toggleUpgradeZoom(img) {
+            if (!img) return;
+            if (img.classList.contains('max-h-[72vh]')) {
+                img.classList.remove('max-h-[72vh]', 'w-auto', 'cursor-zoom-in');
+                img.classList.add('w-full', 'h-auto', 'cursor-zoom-out');
+            } else {
+                img.classList.remove('w-full', 'h-auto', 'cursor-zoom-out');
+                img.classList.add('max-h-[72vh]', 'w-auto', 'cursor-zoom-in');
+            }
+        }
+
         function toggleHeaderModal(modalId) {
             closeCustomDropdowns();
-            const allModals = ['data-mgmt-modal', 'app-guide-modal', 'tracks-modal', 'turning-help-modal'];
+            const allModals = ['data-mgmt-modal', 'app-guide-modal', 'tracks-modal', 'hp-upgrades-modal', 'turning-help-modal'];
             allModals.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
