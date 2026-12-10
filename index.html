@@ -157,8 +157,22 @@
                             <h2 class="text-sm font-bold text-white tracking-wide uppercase">Forza Motorsport Tracks &amp; Conditions</h2>
                             <button onclick="toggleHeaderModal('tracks-modal')" class="text-gray-400 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded border border-dark-600 hover:border-white transition-colors">✕</button>
                         </div>
-                        <p class="text-[11px] text-gray-400 font-mono -mt-1 shrink-0">Select a track and any known race conditions below, then load into Comms.</p>
-                        <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-[300px] max-h-[44vh] overflow-y-auto pr-1"></div>
+                        <p class="text-[11px] text-gray-400 font-mono -mt-1 shrink-0">Select a track, layout, and any known race conditions below, then load into Comms.</p>
+                        <div id="tracks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-[260px] max-h-[38vh] overflow-y-auto pr-1"></div>
+
+                        <!-- Track Layout Selector (Contextual per Selected Track) -->
+                        <div class="border-t border-dark-600 pt-2.5 flex flex-col gap-1 font-mono text-xs shrink-0">
+                            <div class="flex items-center justify-between">
+                                <label for="cond-layout" class="text-[10px] text-brand-orange uppercase tracking-wider font-semibold">Track Layout</label>
+                                <span id="layout-count-badge" class="hidden text-[10px] text-gray-400 font-mono"></span>
+                            </div>
+                            <div class="relative">
+                                <select id="cond-layout" onchange="updateSessionConditions()" disabled class="garage-input py-1.5 pr-8 text-xs appearance-none text-gray-500 cursor-not-allowed">
+                                    <option value="">— Select a track above first —</option>
+                                </select>
+                                <svg class="w-3.5 h-3.5 text-gray-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
 
                         <!-- Track Conditions Section -->
                         <div class="border-t border-dark-600 pt-3 flex flex-col gap-2.5 shrink-0">
@@ -229,7 +243,7 @@
                             <button onclick="toggleHeaderModal('hp-upgrades-modal')" class="text-gray-400 hover:text-white font-mono text-xs px-1.5 py-0.5 rounded border border-dark-600 hover:border-white transition-colors">✕</button>
                         </div>
                         <div class="w-full min-h-0 flex-1 overflow-y-auto pr-1">
-                            <img id="hp-upgrades-img" src="HP Upgrades.png" alt="HP Upgrades Reference" onclick="toggleUpgradeZoom(this)" title="Click to toggle zoomed view" class="block mx-auto w-full h-auto rounded-lg border border-dark-600 bg-dark-900 cursor-zoom-in">
+                            <img id="hp-upgrades-img" src="HP Upgrades.png" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='HP Upgrades.jpg';}" alt="HP Upgrades Reference" onclick="toggleUpgradeZoom(this)" title="Click to toggle zoomed view" class="block mx-auto w-full h-auto rounded-lg border border-dark-600 bg-dark-900 cursor-zoom-in">
                         </div>
                     </div>
                 </div>
@@ -532,6 +546,7 @@
 
         let activeSession = {
             track: '',
+            layout: '',
             weather: '',
             time: '',
             temp: '',
@@ -557,36 +572,35 @@
         ];
 
         const forzaTracks = [
-            "Brands Hatch",
-            "Circuit de Barcelona-Catalunya",
-            "Circuit de Spa-Francorchamps",
-            "Daytona International Speedway",
-            "Eaglerock Speedway",
-            "Fujimi Kaido",
-            "Grand Oak Raceway",
-            "Hakone Circuit",
-            "Hockenheimring",
-            "Homestead-Miami Speedway",
-            "Indianapolis Motor Speedway",
-            "Kyalami Grand Prix Circuit",
-            "Le Mans - Circuit International de la Sarthe",
-            "Lime Rock Park",
-            "Maple Valley",
-            "Michelin Raceway Road Atlanta",
-            "Mid-Ohio Sports Car Course",
-            "Mount Panorama Circuit (Bathurst)",
-            "Mugello Circuit",
-            "Nürburgring GP",
-            "Nürburgring Nordschleife",
-            "Road America",
-            "Sebring International Raceway",
-            "Silverstone Circuit",
-            "Sunset Peninsula",
-            "Suzuka Circuit",
-            "Virginia International Raceway",
-            "Watkins Glen International Speedway",
-            "WeatherTech Raceway Laguna Seca",
-            "Yas Marina Circuit"
+            { name: "Brands Hatch", layouts: ["Grand Prix Circuit", "Indy Circuit"] },
+            { name: "Circuit de Barcelona-Catalunya", layouts: ["Grand Prix Circuit", "National Circuit", "National Circuit Alt"] },
+            { name: "Circuit de Spa-Francorchamps", layouts: ["Full Circuit"] },
+            { name: "Daytona International Speedway", layouts: ["Sports Car Circuit", "Tri-Oval Circuit"] },
+            { name: "Eaglerock Speedway", layouts: ["Oval Circuit", "Club Circuit"] },
+            { name: "Fujimi Kaido", layouts: ["Full Circuit"] },
+            { name: "Grand Oak Raceway", layouts: ["National Circuit", "Club Circuit"] },
+            { name: "Hakone Circuit", layouts: ["Grand Prix Circuit", "Club Circuit"] },
+            { name: "Hockenheimring", layouts: ["Full Circuit", "National Circuit", "Short Circuit"] },
+            { name: "Homestead-Miami Speedway", layouts: ["Speedway Circuit", "Road Circuit"] },
+            { name: "Indianapolis Motor Speedway", layouts: ["The Brickyard Speedway", "Grand Prix Circuit"] },
+            { name: "Kyalami Grand Prix Circuit", layouts: ["Grand Prix Circuit"] },
+            { name: "Le Mans - Circuit International de la Sarthe", layouts: ["Full Circuit", "Old Mulsanne Circuit"] },
+            { name: "Lime Rock Park", layouts: ["Full Circuit", "Full Circuit Alt", "South Chicane"] },
+            { name: "Maple Valley", layouts: ["Full Circuit", "Short Circuit"] },
+            { name: "Michelin Raceway Road Atlanta", layouts: ["Grand Prix Circuit", "Short Course"] },
+            { name: "Mid-Ohio Sports Car Course", layouts: ["Sports Car Circuit", "Short Circuit"] },
+            { name: "Mount Panorama Circuit (Bathurst)", layouts: ["Full Circuit"] },
+            { name: "Mugello Circuit", layouts: ["Full Circuit", "Club Circuit"] },
+            { name: "Nürburgring", layouts: ["Full Circuit (Combined)", "Nordschleife", "GP Circuit", "Sprint Circuit"] },
+            { name: "Road America", layouts: ["Full Circuit", "East Route"] },
+            { name: "Sebring International Raceway", layouts: ["Full Circuit", "Short Circuit"] },
+            { name: "Silverstone Circuit", layouts: ["Grand Prix Circuit", "International Circuit", "National Circuit"] },
+            { name: "Sunset Peninsula", layouts: ["Full Circuit", "Club Circuit", "Oval Circuit"] },
+            { name: "Suzuka Circuit", layouts: ["Full Circuit", "East Circuit"] },
+            { name: "Virginia International Raceway", layouts: ["Full", "North", "South", "Grand East", "Grand West"] },
+            { name: "Watkins Glen International Speedway", layouts: ["Full Circuit", "Short Circuit"] },
+            { name: "WeatherTech Raceway Laguna Seca", layouts: ["Full Circuit", "Short Circuit"] },
+            { name: "Yas Marina Circuit", layouts: ["Full Circuit", "North Circuit", "South Circuit", "North Corkscrew"] }
         ];
 
         const panelStates = {
@@ -599,6 +613,7 @@
             if (savedKey) apiKeyInput.value = savedKey;
             renderGarageList();
             renderTracksList();
+            renderLayoutDropdown();
             renderCustomDropdowns();
             renderActiveSessionBar();
         });
@@ -685,23 +700,81 @@
         function renderTracksList() {
             const grid = document.getElementById('tracks-grid');
             if (!grid) return;
-            grid.innerHTML = forzaTracks.map(track => {
-                const safeTrack = track.replace(/'/g, "\\'");
-                const isSelected = activeSession.track === track;
+            grid.innerHTML = forzaTracks.map(trackObj => {
+                const safeTrack = trackObj.name.replace(/'/g, "\\'");
+                const isSelected = activeSession.track === trackObj.name;
                 const stateClasses = isSelected
                     ? 'bg-brand-green text-black border-brand-green font-bold'
                     : 'text-gray-200 hover:text-black bg-dark-800 hover:bg-brand-green border-dark-600 hover:border-brand-green';
-                return `<button onclick="selectTrack('${safeTrack}')" class="text-left text-xs font-mono border rounded px-2.5 py-2 transition-colors truncate ${stateClasses}" title="${track}">${track}</button>`;
+                return `<button onclick="selectTrack('${safeTrack}')" class="text-left text-xs font-mono border rounded px-2.5 py-2 transition-colors truncate ${stateClasses}" title="${trackObj.name}">${trackObj.name}</button>`;
             }).join('');
         }
 
+        function renderLayoutDropdown() {
+            const select = document.getElementById('cond-layout');
+            const badge = document.getElementById('layout-count-badge');
+            if (!select) return;
+
+            const trackObj = forzaTracks.find(t => t.name === activeSession.track);
+            if (!trackObj) {
+                select.disabled = true;
+                select.innerHTML = `<option value="">— Select a track above first —</option>`;
+                select.classList.add('text-gray-500', 'cursor-not-allowed');
+                select.classList.remove('text-white', 'cursor-pointer', 'border-brand-gold/60');
+                if (badge) badge.classList.add('hidden');
+                return;
+            }
+
+            select.disabled = false;
+            select.classList.remove('text-gray-500', 'cursor-not-allowed');
+            select.classList.add('text-white', 'cursor-pointer');
+
+            if (trackObj.layouts.length === 1) {
+                const sole = trackObj.layouts[0];
+                select.innerHTML = `<option value="${sole}">${sole}</option>`;
+                select.value = sole;
+                select.classList.remove('border-brand-gold/60');
+                if (badge) {
+                    badge.innerText = '1 Layout (Auto)';
+                    badge.classList.remove('hidden');
+                }
+            } else {
+                select.innerHTML = `<option value="">— Select Layout (Optional) —</option>` +
+                    trackObj.layouts.map(layout => `<option value="${layout}">${layout}</option>`).join('');
+                select.value = activeSession.layout || '';
+                if (!activeSession.layout) {
+                    select.classList.add('border-brand-gold/60');
+                } else {
+                    select.classList.remove('border-brand-gold/60');
+                }
+                if (badge) {
+                    badge.innerText = `${trackObj.layouts.length} Layouts`;
+                    badge.classList.remove('hidden');
+                }
+            }
+        }
+
         function selectTrack(trackName) {
-            activeSession.track = activeSession.track === trackName ? '' : trackName;
+            if (activeSession.track === trackName) {
+                activeSession.track = '';
+                activeSession.layout = '';
+            } else {
+                activeSession.track = trackName;
+                const trackObj = forzaTracks.find(t => t.name === trackName);
+                activeSession.layout = (trackObj && trackObj.layouts.length === 1) ? trackObj.layouts[0] : '';
+            }
             renderTracksList();
+            renderLayoutDropdown();
             renderActiveSessionBar();
         }
 
         function updateSessionConditions() {
+            const layoutEl = document.getElementById('cond-layout');
+            activeSession.layout = (activeSession.track && layoutEl) ? layoutEl.value : '';
+            if (layoutEl && activeSession.track) {
+                if (activeSession.layout) layoutEl.classList.remove('border-brand-gold/60');
+                else layoutEl.classList.add('border-brand-gold/60');
+            }
             activeSession.weather = document.getElementById('cond-weather')?.value || '';
             activeSession.time = document.getElementById('cond-time')?.value || '';
             activeSession.temp = document.getElementById('cond-temp')?.value.trim() || '';
@@ -715,7 +788,10 @@
             if (!bar || !textEl) return;
 
             const parts = [];
-            if (activeSession.track) parts.push(`<span class="text-brand-gold font-bold">${activeSession.track}</span>`);
+            if (activeSession.track) {
+                const layoutText = activeSession.layout ? ` <span class="text-brand-gold/80 font-normal">(${activeSession.layout})</span>` : '';
+                parts.push(`<span class="text-brand-gold font-bold">${activeSession.track}</span>${layoutText}`);
+            }
             if (activeSession.weather) parts.push(`<span class="text-brand-blue">${activeSession.weather}</span>`);
             if (activeSession.temp) parts.push(`<span>${activeSession.temp}°F</span>`);
             if (activeSession.time) parts.push(`<span>${activeSession.time}</span>`);
@@ -733,7 +809,7 @@
         }
 
         function clearActiveSession() {
-            activeSession = { track: '', weather: '', time: '', temp: '', raceTire: '' };
+            activeSession = { track: '', layout: '', weather: '', time: '', temp: '', raceTire: '' };
             const weatherEl = document.getElementById('cond-weather');
             const timeEl = document.getElementById('cond-time');
             const tempEl = document.getElementById('cond-temp');
@@ -758,6 +834,7 @@
             closeCustomDropdowns();
             renderCustomDropdowns();
             renderTracksList();
+            renderLayoutDropdown();
             renderActiveSessionBar();
         }
 
@@ -771,11 +848,15 @@
             const inputEl = document.getElementById('chat-input');
             if (!inputEl) return;
 
+            const trackLabel = activeSession.track
+                ? (activeSession.layout ? `${activeSession.track} (${activeSession.layout})` : activeSession.track)
+                : '';
             const hasConditions = activeSession.weather || activeSession.temp || activeSession.time || activeSession.raceTire;
-            if (activeSession.track && hasConditions) {
-                inputEl.value = `How does my setup look for ${activeSession.track} under these track conditions?`;
-            } else if (activeSession.track) {
-                inputEl.value = `How does my setup look for ${activeSession.track}?`;
+
+            if (trackLabel && hasConditions) {
+                inputEl.value = `How does my setup look for ${trackLabel} under these track conditions?`;
+            } else if (trackLabel) {
+                inputEl.value = `How does my setup look for ${trackLabel}?`;
             } else if (hasConditions) {
                 inputEl.value = `How does my setup look for these track conditions?`;
             }
@@ -787,7 +868,11 @@
 
         function getActiveSessionContext() {
             const lines = [];
-            if (activeSession.track) lines.push(`Track: ${activeSession.track}`);
+            if (activeSession.track) {
+                lines.push(activeSession.layout
+                    ? `Track: ${activeSession.track} — ${activeSession.layout}`
+                    : `Track: ${activeSession.track}`);
+            }
             if (activeSession.weather) lines.push(`Weather: ${activeSession.weather}`);
             if (activeSession.temp) lines.push(`Track Temperature: ${activeSession.temp}°F`);
             if (activeSession.time) lines.push(`Time of Day: ${activeSession.time}`);
